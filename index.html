@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CEAUTOS · Pintura, latonería y accesorios para tu carro en Villavicencio</title>
+  <meta name="description" content="CEAUTOS Auto Total Shop: centro de reparación de carrocería y pintura automotriz en Villavicencio. Latonería, PDR, PPF, polarizado, lujos, accesorios y carros en venta.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="CEAUTOS · Pintura, latonería y accesorios para tu carro en Villavicencio">
+  <meta property="og:description" content="CEAUTOS Auto Total Shop: centro de reparación de carrocería y pintura automotriz en Villavicencio. Latonería, PDR, PPF, polarizado, lujos, accesorios y carros en venta.">
+  <meta property="og:image" content="assets/img/banner-ceautos.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inicio">
+<!-- El encabezado, el pie, la barra inferior y el pedido los agrega js/app.js en todas las páginas -->
+
+<main id="contenido" tabindex="-1">
+<noscript><p class="noscript">Esta página necesita JavaScript para mostrar el catálogo, los carros y los botones de WhatsApp. Actívalo en tu navegador o escríbenos al 315&nbsp;066&nbsp;8425.</p></noscript>
+<!-- ============ INICIO: videos del taller ============ -->
+<section class="hero" id="inicio">
+  <!-- Videos del hero: en celular se ven uno tras otro; desde tablet, los tres en columnas -->
+  <div class="hero__vids">
+    <video class="hero__v hero__v--local" muted playsinline preload="none" width="720" height="1280" poster="assets/video/hero-local.webp" data-src="assets/video/hero-local.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+    <video class="hero__v hero__v--pintura" muted playsinline preload="none" width="720" height="1280" poster="assets/video/hero-pintura.webp" data-src="assets/video/hero-pintura.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+    <video class="hero__v hero__v--transformacion" muted playsinline preload="none" width="720" height="1280" poster="assets/video/hero-transformacion.webp" data-src="assets/video/hero-transformacion.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+  </div>
+  <div class="hero__bars" role="group" aria-label="Elegir video"><button type="button" data-hv="0" aria-label="Ver video 1 de 3"><span><i></i></span></button><button type="button" data-hv="1" aria-label="Ver video 2 de 3"><span><i></i></span></button><button type="button" data-hv="2" aria-label="Ver video 3 de 3"><span><i></i></span></button></div>
+  <button class="hero__pause" type="button" id="heroPause" aria-pressed="false" aria-label="Pausar videos"><span data-icon="pause"></span></button>
+  <div class="wrap hero__in">
+    <p class="eyebrow"><span data-icon="pin"></span> Villavicencio · Barrio El Emporio</p>
+    <h1>Deja tu carro <span class="hl">como nuevo</span></h1>
+    <p class="hero__sub">Centro de reparación de carrocería y pintura automotriz.
+      <span class="rot" aria-hidden="true"><span class="rot__w" id="rot">Pintura</span></span>
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--wa btn--lg" data-wa="Hola CEAUTOS, quiero cotizar un trabajo para mi carro." target="_blank" rel="noopener">
+        <span data-icon="whatsapp"></span>Cotiza por WhatsApp
+      </a>
+      <a class="btn btn--light btn--lg" href="servicios.html">Ver servicios <span data-icon="arrow"></span></a>
+    </div>
+    <p class="hero__tip"><span data-icon="camera"></span> Envíanos fotos del daño y te cotizamos sin que tengas que venir.</p>
+  </div>
+  <div class="stripes" aria-hidden="true"></div>
+</section>
+
+<!-- ============ SERVICIOS (resumen) ============ -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker">Servicios</p>
+      <h2>Todo para tu carro, <span class="hl">en un solo taller</span></h2>
+    </header>
+    <div class="feat" id="serviciosDestacados"></div>
+    <div class="svc" id="serviciosLista" data-limit="4"></div>
+    <p class="seemore"><a class="btn btn--dark btn--lg" href="servicios.html"><span>Ver los <span data-t="nServicios"></span> servicios</span> <span data-icon="arrow"></span></a></p>
+  </div>
+</section>
+
+<!-- ============ COTIZADOR ============ -->
+<section class="sec sec--alt" id="cotizar">
+  <div class="wrap quotewrap">
+    <header class="sec__head reveal">
+      <p class="kicker">Cotiza en 3 pasos</p>
+      <h2>Arma tu cotización</h2>
+      <p>Elige lo que necesita tu carro, cuéntanos cuál es y te llega lista a nuestro WhatsApp.</p>
+    </header>
+    <div class="quote reveal" id="cotizador"></div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS (resumen) ============ -->
+<section class="sec sec--line" id="nosotros">
+  <div class="wrap about">
+    <img class="about__img reveal" src="assets/img/taller-ceautos.webp" alt="El taller CEAUTOS en el barrio El Emporio" loading="lazy" width="1284" height="723">
+    <div class="about__txt reveal">
+      <p class="kicker">Nosotros</p>
+      <h2>El mejor servicio <span class="hl">de Villavicencio</span></h2>
+      <p>Somos un equipo llanero apasionado por los carros. Empezamos como taller de pintura y latonería y hoy somos un <b>Auto Total Shop</b>: reparamos, protegemos, embellecemos y equipamos tu vehículo en un solo lugar.</p>
+      <p>Tratamos cada carro como si fuera el nuestro y no lo entregamos hasta que quede como nuevo.</p>
+      <ul class="checks">
+        <li><span data-icon="check"></span><span>Especialistas en pintura y latonería</span></li>
+        <li><span data-icon="check"></span><span>Cotización clara antes de empezar</span></li>
+        <li><span data-icon="check"></span><span>Te contamos el avance de tu carro</span></li>
+      </ul>
+      <a class="btn btn--primary btn--lg" href="nosotros.html">Conócenos <span data-icon="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATÁLOGO (muestra) ============ -->
+<section class="sec" id="catalogo">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker">Catálogo</p>
+      <h2>Lujos y accesorios</h2>
+      <p>Algunos de nuestros productos. Agrégalos a tu pedido y envíanoslo por WhatsApp.</p>
+    </header>
+    <div class="chips chips--links" id="chips" aria-label="Categorías"></div>
+    <div class="prods prods--preview" id="productos" data-limit="8"></div>
+    <p class="seemore"><a class="btn btn--dark btn--lg" href="catalogo.html"><span>Ver catálogo completo (<span data-t="nProductos"></span>)</span> <span data-icon="arrow"></span></a></p>
+  </div>
+</section>
+
+<!-- ============ MARCAS ============ -->
+<section class="sec sec--brands" id="marcas">
+  <div class="wrap">
+    <header class="sec__head sec__head--center reveal">
+      <p class="kicker">Marcas</p>
+      <h2>Trabajamos con las mejores marcas</h2>
+    </header>
+    <ul class="brands" id="marcasLista"></ul>
+  </div>
+</section>
+
+<!-- ============ CARROS (muestra) ============ -->
+<section class="sec sec--alt" id="carros">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker">Vitrina</p>
+      <h2>Carros en venta</h2>
+      <p>Vehículos que puedes venir a ver al taller.</p>
+    </header>
+    <div class="cars" id="carrosLista" data-limit="3"></div>
+    <p class="seemore"><a class="btn btn--dark btn--lg" href="carros.html">Ver todos los carros <span data-icon="arrow"></span></a></p>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section class="sec" id="ubicacion">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker">Ubicación</p>
+      <h2>Visítanos en <span class="hl">El Emporio</span></h2>
+    </header>
+    <div class="loc">
+      <div class="loc__map reveal">
+        <iframe id="mapa" title="Mapa de ubicación de CEAUTOS" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="loc__info reveal">
+        <img class="loc__photo" src="assets/img/taller-ceautos.webp" alt="Así se ve el taller CEAUTOS desde la calle" loading="lazy" width="1284" height="723">
+        <ul class="loc__list">
+          <li><span data-icon="pin"></span><div><b data-t="direccion"></b><small data-t="zona"></small></div></li>
+          <li><span data-icon="phone"></span><div><b data-t="telefono"></b><small>Llamadas y WhatsApp</small></div></li>
+          <li id="horarioFila" hidden><span data-icon="clock"></span><div><b>Horario</b><small data-t="horario"></small></div></li>
+        </ul>
+        <div class="loc__btns">
+          <a class="btn btn--primary" id="comoLlegar" target="_blank" rel="noopener"><span data-icon="route"></span>Cómo llegar</a>
+          <a class="btn btn--ghost" id="llamar"><span data-icon="phone"></span>Llamar</a>
+          <a class="btn btn--ghost" id="verGoogle" target="_blank" rel="noopener">Ver en Google</a>
+          <button class="btn btn--ghost loc__copy" type="button" id="copiarDir"><span data-icon="copy"></span>Copiar dirección</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
