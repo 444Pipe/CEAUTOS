@@ -2,7 +2,7 @@
    CEAUTOS · DATOS DEL SITIO
    ------------------------------------------------------------
    Este es el ÚNICO archivo que hay que editar para cambiar
-   teléfono, servicios, productos del catálogo y carros en venta.
+   teléfono, servicios, productos del catálogo y marcas.
    Guarda el archivo y recarga la página para ver los cambios.
    ============================================================ */
 
@@ -219,39 +219,6 @@ const MARCAS = [
   { nombre: "Meguiar's", logo: "assets/marcas/meguiars.webp", tipo: "Cuidado y brillo" },
   { nombre: "SunTek", logo: "assets/marcas/suntek.webp", tipo: "Películas y PPF" },
   { nombre: "Dobinsons", logo: "assets/marcas/dobinsons.webp", tipo: "Suspensión" },
-  { nombre: "Audison", logo: "assets/marcas/audison.webp", tipo: "Audio" },
-  { nombre: "Street Legal LED Lights", logo: "assets/marcas/street-legal.webp", tipo: "Iluminación LED" },
   { nombre: "Tesche", logo: "assets/marcas/tesche.webp", tipo: "" },
   { nombre: "Defénder", logo: "assets/marcas/defender.webp", tipo: "" },
-];
-
-/* ------------------------------------------------------------
-   CARROS EN VENTA
-   fotos:   lista de rutas, ej. ["assets/carros/mazda3-1.jpg", "assets/carros/mazda3-2.jpg"]
-   estado:  "disponible" | "separado" | "vendido"
-   ejemplo: true -> muestra la cinta "Ejemplo". BORRA estos tres
-            y agrega los carros reales con ejemplo en false.
-   ------------------------------------------------------------ */
-const CARROS = [
-  {
-    id: "c01", ejemplo: true, estado: "disponible",
-    marca: "Marca", modelo: "Modelo sedán", version: "Versión full equipo",
-    anio: 2020, km: 45000, transmision: "Automática", combustible: "Gasolina", color: "Blanco", placa: "Villavicencio",
-    precio: 65000000, negociable: true, fotos: [], tinte: "#ffffff",
-    descripcion: "Texto de ejemplo. Aquí va la descripción del carro: único dueño, mantenimientos al día, papeles listos para traspaso.",
-  },
-  {
-    id: "c02", ejemplo: true, estado: "disponible",
-    marca: "Marca", modelo: "Modelo SUV", version: "4x2 mecánica",
-    anio: 2018, km: 78000, transmision: "Mecánica", combustible: "Gasolina", color: "Gris", placa: "Bogotá",
-    precio: 58000000, negociable: false, fotos: [], tinte: "#8d9198",
-    descripcion: "Texto de ejemplo. Cuenta aquí el estado del carro, los accesorios que trae y si recibes vehículo como parte de pago.",
-  },
-  {
-    id: "c03", ejemplo: true, estado: "separado",
-    marca: "Marca", modelo: "Modelo hatchback", version: "Versión de entrada",
-    anio: 2016, km: 96000, transmision: "Mecánica", combustible: "Gasolina", color: "Naranja", placa: "Villavicencio",
-    precio: 34000000, negociable: true, fotos: [], tinte: "#e0862a",
-    descripcion: "Texto de ejemplo. Los carros separados o vendidos pueden seguir visibles para mostrar movimiento.",
-  },
 ];

@@ -6,7 +6,6 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cop = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
-  const miles = new Intl.NumberFormat("es-CO");
   const wa = (msg) => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(msg)}`;
 
   /* ---------- Iconos ---------- */
@@ -35,18 +34,12 @@
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     pause: '<path d="M8 5v14M16 5v14"/>',
-    heart: '<path d="M12 20.500s-7.500-4.600-7.500-10.300A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 7.500 2.600c0 5.700-7.500 10.300-7.500 10.300z"/>',
-    share: '<circle cx="18" cy="5" r="2.500"/><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="19" r="2.500"/><path d="m8.200 10.800 7.600-4.500M8.200 13.200l7.600 4.500"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
     play: '<path d="M7 4.500v15l12-7.500z"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
-    gauge: '<path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.200"/>',
-    gear: '<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',
-    fuel: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6.500 7h5v4h-5z"/><path d="M14 10h2a2 2 0 0 1 2 2v5a1.500 1.500 0 0 0 3 0V8l-3-3"/>',
-    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     whatsapp: '<path d="M21 11.500a8.400 8.400 0 0 1-12.600 7.300L3 20.500l1.700-5.200A8.400 8.400 0 1 1 21 11.500z"/><path d="M9.300 8.300c-.4 3.300 2.900 6.800 6.300 6.700l.9-1.500-2-1.100-.8.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.8-1.100-2z" fill="currentColor" stroke-width="1"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r=".6" fill="currentColor"/>',
     facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
@@ -55,24 +48,12 @@
   const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ICONS.sparkles}</svg>`;
   const paintIcons = (root = document) => $$("[data-icon]", root).forEach((el) => { el.innerHTML = icon(el.dataset.icon); el.classList.add("icw"); });
 
-  /* ---------- Ilustración de carro (cuando no hay foto) ---------- */
-  const carArt = (tinte = "#e9e6e1") => `
-    <svg class="carart" viewBox="0 0 400 200" role="img" aria-label="Foto pendiente">
-      <path fill="${esc(tinte)}" d="M20 144q0-26 30-32l52-10q32-42 82-44h56q46 2 82 42l38 8q22 6 22 28v8q0 8-8 8h-26a34 34 0 0 0-68 0H130a34 34 0 0 0-68 0H28q-8 0-8-8z"/>
-      <path fill="#9aa3ad" d="M118 100q26-30 66-32h20v34zM214 68h26q36 2 62 34h-88z"/>
-      <g fill="#16181b"><circle cx="96" cy="152" r="28"/><circle cx="314" cy="152" r="28"/></g>
-      <g fill="#c9ccd1"><circle cx="96" cy="152" r="15"/><circle cx="314" cy="152" r="15"/></g>
-      <g fill="#16181b"><circle cx="96" cy="152" r="5"/><circle cx="314" cy="152" r="5"/></g>
-      <rect x="362" y="116" width="18" height="7" rx="3" fill="#ffd9a0"/><rect x="22" y="118" width="12" height="7" rx="3" fill="#d63a2a"/>
-    </svg>`;
-
   /* ---------- Partes comunes a todas las páginas ---------- */
   const PAGE = document.body.dataset.page || "inicio";
   const LINKS = [
     { id: "inicio", href: "index.html", txt: "Inicio", ic: "home" },
     { id: "servicios", href: "servicios.html", txt: "Servicios", ic: "wrench" },
     { id: "catalogo", href: "catalogo.html", txt: "Catálogo", ic: "tag" },
-    { id: "carros", href: "carros.html", txt: "Carros", largo: "Carros en venta", ic: "car" },
     { id: "nosotros", href: "nosotros.html", txt: "Nosotros", ic: "home", soloMenu: true },
     { id: "ubicacion", href: "index.html#ubicacion", txt: "Ubicación", ic: "pin" },
   ];
@@ -162,7 +143,6 @@
       horario: NEGOCIO.horario,
       direccionCompleta: `${NEGOCIO.direccion}, ${NEGOCIO.barrio}, ${NEGOCIO.ciudad}`,
       nProductos: PRODUCTOS.length,
-      nCarros: CARROS.length,
       nServicios: SERVICIOS.length,
     };
     $$("[data-t]").forEach((el) => (el.textContent = T[el.dataset.t] ?? ""));
@@ -235,9 +215,7 @@
       <ul class="checks">${s.incluye.map((i) => `<li>${icon("check")}<span>${esc(i)}</span></li>`).join("")}</ul>
       <p class="note"><b>Ideal para:</b> ${esc(s.ideal)}</p>
       <div class="sheet__cta">
-        ${$("#cotizador")
-          ? `<button type="button" class="btn btn--dark btn--lg btn--block" data-quote="${s.id}">Agregar a mi cotización ${icon("arrow")}</button>`
-          : `<a class="btn btn--wa btn--lg btn--block" href="${wa(`Hola CEAUTOS, quiero cotizar: ${s.nombre}. Mi carro es: `)}" target="_blank" rel="noopener">${icon("whatsapp")}Cotizar este servicio</a>`}
+        <a class="btn btn--wa btn--lg btn--block" href="${wa(`Hola CEAUTOS, quiero cotizar: ${s.nombre}. Mi carro es: `)}" target="_blank" rel="noopener">${icon("whatsapp")}Cotizar este servicio</a>
         ${s.verCatalogo ? `<a class="btn btn--ghost btn--block" href="catalogo.html">Ver catálogo</a>` : ""}
       </div>`);
   }
@@ -382,122 +360,14 @@
     });
   }
 
-  /* ---------- Carros en venta ---------- */
-  const ESTADOS = { disponible: "Disponible", separado: "Separado", vendido: "Vendido" };
-  const carsEl = $("#carrosLista");
-  const carLimit = carsEl ? +carsEl.dataset.limit || 0 : 0;   // 0 = todos
-  let estado = "todos", ordenCar = "";
-  if (carsEl && !carLimit) {
-    if (["disponible", "separado", "vendido", "favoritos"].includes(QS.get("estado"))) estado = QS.get("estado");
-    if (["menor", "mayor", "nuevo", "km"].includes(QS.get("orden"))) ordenCar = QS.get("orden");
-  }
-  // favoritos: se guardan en este dispositivo
-  let favs = [];
-  try { favs = JSON.parse(localStorage.getItem("ceautos_favs") || "[]").filter((id) => CARROS.some((c) => c.id === id)); } catch { favs = []; }
-  const saveFavs = () => { try { localStorage.setItem("ceautos_favs", JSON.stringify(favs)); } catch {} };
-  const carUrl = (c) => new URL(`carros.html?carro=${c.id}`, location.href).href;
-  function renderCars() {
-    if (!carsEl) return;
-    const chips = $("#estados");
-    if (chips) {
-      const n = (k) => (k === "favoritos" ? favs.length : CARROS.filter((c) => k === "todos" || c.estado === k).length);
-      chips.innerHTML = [["todos", "Todos"], ["disponible", "Disponibles"], ["separado", "Separados"], ["vendido", "Vendidos"], ["favoritos", "Mis favoritos"]]
-        .filter(([k]) => k === "todos" || k === "favoritos" || n(k))
-        .map(([k, t]) => `<button type="button" class="chip" aria-pressed="${k === estado}" data-estado="${k}">${t} (${n(k)})</button>`).join("");
-    }
-    let list = CARROS.filter((c) => estado === "todos" || (estado === "favoritos" ? favs.includes(c.id) : c.estado === estado));
-    if (carLimit) list = [...list].sort((a, b) => (a.estado === "vendido") - (b.estado === "vendido")).slice(0, carLimit);
-    const by = { menor: (a, b) => a.precio - b.precio, mayor: (a, b) => b.precio - a.precio, nuevo: (a, b) => b.anio - a.anio, km: (a, b) => a.km - b.km }[ordenCar];
-    if (by) list = [...list].sort(by);
-    const cuenta = $("#cuentaCarros");
-    if (cuenta) cuenta.textContent = `${list.length} ${list.length === 1 ? "carro" : "carros"}`;
-    if (!list.length) {
-      carsEl.innerHTML = estado === "favoritos"
-        ? `<p class="empty">Aún no tienes favoritos. Toca el corazón de un carro para guardarlo aquí.</p>`
-        : `<p class="empty">En este momento no tenemos carros publicados. <a href="${wa("Hola CEAUTOS, ¿tienen carros en venta?")}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>.</p>`;
-      return;
-    }
-    carsEl.innerHTML = list.map((c) => `
-      <div class="carw">
-      <button type="button" class="fav" data-fav="${c.id}" aria-pressed="${favs.includes(c.id)}" aria-label="Guardar ${esc(c.marca + " " + c.modelo)} en favoritos">${icon("heart")}</button>
-      <button type="button" class="carc carc--${esc(c.estado)}" data-car="${c.id}">
-        <span class="carc__img">
-          ${c.fotos && c.fotos.length ? `<img src="${esc(c.fotos[0])}" alt="${esc(c.marca + " " + c.modelo)}" loading="lazy">` : carArt(c.tinte)}
-          <span class="state state--${esc(c.estado)}">${ESTADOS[c.estado] || ""}</span>
-          ${c.ejemplo ? `<span class="demo">Ejemplo</span>` : ""}
-          ${c.fotos && c.fotos.length > 1 ? `<span class="nfotos">${icon("camera")}${c.fotos.length}</span>` : ""}
-        </span>
-        <span class="carc__b">
-          <b>${esc(c.marca)} ${esc(c.modelo)}</b>
-          <small>${esc(c.version || "")}</small>
-          <span class="specs"><span>${icon("calendar")}${c.anio}</span><span>${icon("gauge")}${miles.format(c.km)} km</span><span>${icon("gear")}${esc(c.transmision)}</span></span>
-          <span class="carc__f"><span class="price">${cop.format(c.precio)}</span><span class="more">Ver ${icon("arrow")}</span></span>
-        </span>
-      </button>
-      </div>`).join("");
-  }
-  function bindCars() {
-    const so = $("#ordenCarros");
-    if (so) { so.value = ordenCar; so.addEventListener("change", () => { ordenCar = so.value; syncUrl({ orden: ordenCar }); renderCars(); }); }
-    // enlace directo a un carro (carros.html?carro=c01)
-    if (QS.get("carro") && CARROS.some((c) => c.id === QS.get("carro"))) setTimeout(() => openCar(QS.get("carro")), 300);
-    document.addEventListener("click", (e) => {
-      const es = e.target.closest("[data-estado]");
-      if (es) { estado = es.dataset.estado; syncUrl({ estado: estado === "todos" ? "" : estado }); renderCars(); const b = $(`[data-estado="${estado}"]`); if (b) b.focus(); return; }
-      const fv = e.target.closest("[data-fav]");
-      if (fv) {
-        const id = fv.dataset.fav, c = CARROS.find((x) => x.id === id), was = favs.includes(id);
-        favs = was ? favs.filter((x) => x !== id) : [...favs, id];
-        saveFavs(); renderCars();
-        const again = $(`[data-fav="${id}"]`); if (again) { again.focus({ preventScroll: true }); if (!was) bump(again); }
-        toast(was ? "Quitado de favoritos" : `${c.marca} ${c.modelo} guardado en favoritos`, was ? "" : "Ver favoritos", () => { location.href = "carros.html?estado=favoritos"; });
-        return;
-      }
-      const sh = e.target.closest("[data-share]");
-      if (sh) {
-        const c = CARROS.find((x) => x.id === sh.dataset.share);
-        const data = { title: `${c.marca} ${c.modelo} ${c.anio} · CEAUTOS`, text: `${c.marca} ${c.modelo} ${c.anio} en venta en CEAUTOS: ${cop.format(c.precio)}`, url: carUrl(c) };
-        if (navigator.share) navigator.share(data).catch(() => {});
-        else copyText(data.url).then((ok) => toast(ok ? "Enlace copiado" : "No se pudo copiar el enlace"));
-        return;
-      }
-      const b = e.target.closest("[data-car]");
-      if (b) openCar(b.dataset.car);
-      const th = e.target.closest("[data-foto]");
-      if (th) { $("#carMain").src = th.dataset.foto; $$("[data-foto]").forEach((t) => t.classList.toggle("on", t === th)); }
-    });
-  }
-  function openCar(id) {
-    const c = CARROS.find((x) => x.id === id);
-    if (!c) return;
-    const name = `${c.marca} ${c.modelo} ${c.anio}`;
-    const fotos = c.fotos || [];
-    const rows = [["Año", c.anio], ["Kilometraje", `${miles.format(c.km)} km`], ["Transmisión", c.transmision], ["Combustible", c.combustible], ["Color", c.color], ["Placa de", c.placa]].filter((r) => r[1]);
-    openSheet(`
-      <div class="gal">
-        ${fotos.length ? `<img id="carMain" class="gal__main" src="${esc(fotos[0])}" alt="${esc(name)}">` : `<div class="gal__main gal__main--art">${carArt(c.tinte)}</div>`}
-        ${fotos.length > 1 ? `<div class="gal__th">${fotos.map((f, i) => `<button type="button" data-foto="${esc(f)}" class="${i ? "" : "on"}"><img src="${esc(f)}" alt="Foto ${i + 1}" loading="lazy"></button>`).join("")}</div>` : ""}
-      </div>
-      <p class="kicker">${ESTADOS[c.estado] || ""}${c.ejemplo ? " · Publicación de ejemplo" : ""}</p>
-      <h3 id="sheetTitle">${esc(c.marca)} ${esc(c.modelo)}</h3>
-      <p class="muted">${esc(c.version || "")}</p>
-      <p class="price price--xl">${cop.format(c.precio)}${c.negociable ? ` <small>Negociable</small>` : ""}</p>
-      <dl class="ficha">${rows.map((r) => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>
-      <p>${esc(c.descripcion || "")}</p>
-      <div class="sheet__cta">
-        ${c.estado === "vendido"
-          ? `<a class="btn btn--ghost btn--lg btn--block" href="${wa(`Hola CEAUTOS, vi que el ${name} ya se vendió. ¿Tienen algo parecido?`)}" target="_blank" rel="noopener">${icon("whatsapp")}Busco algo parecido</a>`
-          : `<a class="btn btn--wa btn--lg btn--block" href="${wa(`Hola CEAUTOS, me interesa el ${name} (${cop.format(c.precio)}) que tienen en venta. ¿Sigue disponible?`)}" target="_blank" rel="noopener">${icon("whatsapp")}Me interesa este carro</a>`}
-        <button type="button" class="btn btn--ghost btn--block" data-share="${c.id}">${icon("share")}Compartir este carro</button>
-      </div>`);
-  }
-
   /* ---------- Navegación y animaciones ---------- */
   function bindNav() {
     const top = $("#topbar");
     if (PAGE === "inicio") {
-      const onScroll = () => top.classList.toggle("is-solid", window.scrollY > 12);
+      const movil = matchMedia("(max-width: 639.98px)");
+      const onScroll = () => top.classList.toggle("is-solid", movil.matches || window.scrollY > 12);
       onScroll();
+      movil.addEventListener("change", onScroll);
       window.addEventListener("scroll", onScroll, { passive: true });
       // en el inicio, la pestaña "Ubicación" se marca al llegar a esa sección
       const ub = $("#ubicacion"), tabs = $$(".tabbar a");
@@ -537,7 +407,7 @@
   function heroVideos() {
     const vids = $$(".hero__v"), btn = $("#heroPause"), hero = $(".hero");
     if (!vids.length || !btn) return;
-    const bars = $$(".hero__bars i");
+    const bars = $$(".hero__bars i"), rail = $("#heroVids"), cards = $$(".hero__card");
     const wide = matchMedia("(min-width: 640px)");
     const conn = navigator.connection || {};
     // sin movimiento o con ahorro de datos: quedan las portadas hasta que la persona pulse reproducir
@@ -553,6 +423,7 @@
           run ? play(v) : v.pause();
         } else {                                  // celular: uno tras otro
           v.loop = false; v.classList.toggle("on", k === i);
+          if (cards[k]) cards[k].classList.toggle("on", k === i);
           k === i && run ? play(v) : v.pause();
         }
       });
@@ -562,12 +433,8 @@
     }
     vids.forEach((v, k) => {
       v.addEventListener("ended", () => {
-        if (wide.matches) return;
-        if (bars[k]) bars[k].style.transform = "scaleX(1)";
-        i = (k + 1) % vids.length;
-        if (i === 0) bars.forEach((b) => (b.style.transform = "scaleX(0)"));
-        vids[i].currentTime = 0;
-        apply();
+        if (wide.matches || k !== i) return;
+        go(k + 1, true);
       });
       v.addEventListener("timeupdate", () => {
         if (!wide.matches && k === i && v.duration && bars[k]) bars[k].style.transform = `scaleX(${Math.min(1, v.currentTime / v.duration)})`;
@@ -577,22 +444,42 @@
     });
     btn.addEventListener("click", () => { paused = !paused; apply(); });
     wide.addEventListener("change", apply);
-    // elegir video tocando las barras o deslizando el dedo (celular)
-    function go(k) {
+    // celular: los videos van en un carrusel; suena el que está al frente
+    let lock = 0;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    function show(k) {
       i = (k + vids.length) % vids.length;
       bars.forEach((b, n) => (b.style.transform = `scaleX(${n < i ? 1 : 0})`));
-      vids[i].currentTime = 0;
+      try { vids[i].currentTime = 0; } catch {}
       apply();
     }
+    function go(k, auto) {
+      show(k);
+      if (wide.matches || !rail || !cards[i]) return;
+      // al pasar solo de video no se mueve la página si la portada ya no está a la vista
+      if (auto && !visible) return;
+      lock = Date.now() + 700;
+      const c = cards[i], left = c.offsetLeft - rail.offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft || 0);
+      rail.scrollTo({ left: Math.max(0, left), behavior: calm.matches ? "auto" : "smooth" });
+    }
     $$("[data-hv]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.hv)));
-    let x0 = null, y0 = 0;
-    hero.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    hero.addEventListener("touchend", (e) => {
-      if (x0 === null || wide.matches) return;
-      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dy) < 40) go(i + (dx < 0 ? 1 : -1));
-    }, { passive: true });
+    cards.forEach((c, k) => c.addEventListener("click", () => { if (!wide.matches && k !== i) go(k); }));
+    if (rail) {
+      let tick = 0;
+      rail.addEventListener("scroll", () => {
+        if (wide.matches || tick || Date.now() < lock) return;
+        tick = setTimeout(() => {
+          tick = 0;
+          const r = rail.getBoundingClientRect();
+          let best = i, area = 0;
+          cards.forEach((c, k) => {
+            const b = c.getBoundingClientRect(), w = Math.min(b.right, r.right) - Math.max(b.left, r.left);
+            if (w > area + 1) { area = w; best = k; }
+          });
+          if (best !== i) show(best);
+        }, 80);
+      }, { passive: true });
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([en]) => { visible = en.isIntersecting; apply(); }, { threshold: 0.1 }).observe(hero);
     }
@@ -610,83 +497,6 @@
         <img src="${esc(m.logo)}" alt="${esc(m.nombre)}" loading="lazy" translate="no">
         ${m.tipo ? `<small>${esc(m.tipo)}</small>` : ""}
       </li>`).join("");
-  }
-
-  /* ---------- Cotizador en 3 pasos ---------- */
-  function cotizador() {
-    const box = $("#cotizador");
-    if (!box) return;
-    let st = { paso: 1, servicios: [], carro: "", anio: "", detalle: "" };
-    try { st = { ...st, ...JSON.parse(sessionStorage.getItem("ceautos_cotizacion") || "{}") }; } catch {}
-    st.servicios = st.servicios.filter((id) => SERVICIOS.some((s) => s.id === id));
-    const save = () => { try { sessionStorage.setItem("ceautos_cotizacion", JSON.stringify(st)); } catch {} };
-    const nombres = () => st.servicios.map((id) => SERVICIOS.find((s) => s.id === id).nombre);
-    const mensaje = () => `Hola CEAUTOS, quiero una cotización.\n• Servicios: ${nombres().join(", ")}\n• Carro: ${st.carro}${st.anio ? ` (${st.anio})` : ""}${st.detalle ? `\n• Detalle: ${st.detalle}` : ""}`;
-    const PASOS = ["Servicio", "Tu carro", "Enviar"];
-    function draw(focus) {
-      const p = st.paso;
-      const panel = p === 1 ? `
-        <h3 id="qTitulo" tabindex="-1">¿Qué necesita tu carro?</h3>
-        <p class="muted">Puedes elegir varios.</p>
-        <div class="quote__opts">${SERVICIOS.map((s) => `<button type="button" class="qopt" aria-pressed="${st.servicios.includes(s.id)}" data-qsvc="${s.id}">${icon(s.icono)}<span>${esc(s.nombre.split(" · ")[0])}</span></button>`).join("")}</div>`
-      : p === 2 ? `
-        <h3 id="qTitulo" tabindex="-1">Cuéntanos de tu carro</h3>
-        <div class="quote__form">
-          <label class="field"><span>Marca y modelo</span><input type="text" id="qCarro" name="carro" value="${esc(st.carro)}" placeholder="Ej: Mazda 3…" autocomplete="off" aria-describedby="qError"></label>
-          <label class="field"><span>Año (opcional)</span><input type="text" id="qAnio" name="anio" value="${esc(st.anio)}" inputmode="numeric" maxlength="4" placeholder="Ej: 2019…" autocomplete="off"></label>
-          <label class="field field--wide"><span>¿Qué le pasó o qué quieres hacerle? (opcional)</span><textarea id="qDetalle" name="detalle" rows="3" placeholder="Ej: rayón en la puerta del conductor…">${esc(st.detalle)}</textarea></label>
-        </div>`
-      : `
-        <h3 id="qTitulo" tabindex="-1">Revisa y envía</h3>
-        <dl class="quote__sum">
-          <div><dt>Servicios</dt><dd>${esc(nombres().join(", "))}</dd></div>
-          <div><dt>Carro</dt><dd>${esc(st.carro)}${st.anio ? ` (${esc(st.anio)})` : ""}</dd></div>
-          ${st.detalle ? `<div><dt>Detalle</dt><dd>${esc(st.detalle)}</dd></div>` : ""}
-        </dl>
-        <p class="quote__tip">${icon("camera")}<span>En el chat puedes adjuntar fotos del carro para una cotización más precisa.</span></p>`;
-      box.innerHTML = `
-        <ol class="quote__steps">${PASOS.map((t, k) => `<li class="${k + 1 === p ? "on" : k + 1 < p ? "done" : ""}"${k + 1 === p ? ' aria-current="step"' : ""}><b>${k + 1 < p ? icon("check") : k + 1}</b><span>${t}</span></li>`).join("")}</ol>
-        <div class="quote__panel">${panel}</div>
-        <p class="quote__err" id="qError" role="alert"></p>
-        <div class="quote__nav">
-          ${p > 1 ? `<button type="button" class="btn btn--ghost" data-qnav="-1">Atrás</button>` : `<span></span>`}
-          ${p < 3 ? `<button type="button" class="btn btn--dark" data-qnav="1">Continuar ${icon("arrow")}</button>`
-                  : `<a class="btn btn--wa" href="${wa(mensaje())}" target="_blank" rel="noopener">${icon("whatsapp")}Enviar por WhatsApp</a>`}
-        </div>
-        ${p === 3 ? `<button type="button" class="linkbtn" data-qreset>Empezar de nuevo</button>` : ""}`;
-      if (focus) $("#qTitulo").focus({ preventScroll: true });
-    }
-    const read = () => { if (st.paso === 2) { st.carro = $("#qCarro").value.trim(); st.anio = $("#qAnio").value.replace(/\D/g, ""); st.detalle = $("#qDetalle").value.trim(); } };
-    box.addEventListener("input", () => { read(); save(); });
-    box.addEventListener("click", (e) => {
-      const o = e.target.closest("[data-qsvc]");
-      if (o) {
-        const id = o.dataset.qsvc;
-        st.servicios = st.servicios.includes(id) ? st.servicios.filter((x) => x !== id) : [...st.servicios, id];
-        o.setAttribute("aria-pressed", String(st.servicios.includes(id)));
-        $("#qError").textContent = ""; save(); return;
-      }
-      const nav = e.target.closest("[data-qnav]");
-      if (nav) {
-        read();
-        const d = +nav.dataset.qnav;
-        if (d > 0 && st.paso === 1 && !st.servicios.length) { $("#qError").textContent = "Elige al menos un servicio para continuar."; return; }
-        if (d > 0 && st.paso === 2 && !st.carro) { $("#qError").textContent = "Escribe la marca y el modelo de tu carro."; $("#qCarro").focus(); return; }
-        st.paso = Math.min(3, Math.max(1, st.paso + d)); save(); draw(true); return;
-      }
-      if (e.target.closest("[data-qreset]")) { st = { paso: 1, servicios: [], carro: "", anio: "", detalle: "" }; save(); draw(true); }
-    });
-    box.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); const n = $("[data-qnav='1']", box); if (n) n.click(); } });
-    // "Cotizar este servicio" desde una ficha abre el cotizador con ese servicio marcado
-    document.addEventListener("click", (e) => {
-      const q = e.target.closest("[data-quote]");
-      if (!q) return;
-      if (!st.servicios.includes(q.dataset.quote)) st.servicios.push(q.dataset.quote);
-      st.paso = 1; save(); draw();
-      $$("dialog[open]").forEach((d) => d.close());
-      $("#cotizar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    });
-    draw();
   }
 
   /* ---------- Barra de avance de lectura ---------- */
@@ -727,18 +537,15 @@
   renderServices();
   renderChips();
   renderProducts();
-  renderCars();
   renderBrands();
   fillBusiness();
   paintIcons();
   renderCart();
   bindCatalog();
-  bindCars();
   bindNav();
   bindReveal();
   rotator();
   heroVideos();
-  cotizador();
   progress();
   serviceSpy();
   copyAddress();
