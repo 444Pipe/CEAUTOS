@@ -264,8 +264,8 @@
   }
   function renderProducts() {
     if (!prodsEl) return;
-    let list = PRODUCTOS.filter((p) => (cat === "Todos" || p.categoria === cat) && (!term || norm(p.nombre + " " + p.categoria + " " + (p.descripcion || "")).includes(norm(term))));
-    if (prodLimit) list = list.slice(0, prodLimit);
+    let list = PRODUCTOS.filter((p) => (cat === "Todos" || p.categoria === cat) && (!term || norm(p.nombre + " " + (p.marca || "") + " " + p.categoria + " " + (p.descripcion || "")).includes(norm(term))));
+    if (prodLimit) list = [...list.filter((p) => p.destacado), ...list.filter((p) => !p.destacado)].slice(0, prodLimit);
     // los productos sin precio van al final cuando se ordena por precio
     const pr = (p, vacio) => (p.precio ? p.precio : vacio);
     if (orden === "az") list = [...list].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -278,14 +278,19 @@
       const n = cart[p.id] || 0;
       return `
       <article class="prod">
-        <div class="prod__img">
-          ${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : `<span class="prod__ph">${icon(p.icono)}</span>`}
-          ${p.nuevo ? `<span class="badge">Nuevo</span>` : ""}
-        </div>
+        <button type="button" class="prod__open" data-prod="${p.id}">
+          <span class="prod__img">
+            ${p.foto ? `<img src="${esc(p.foto)}" alt="" width="900" height="900" loading="lazy" decoding="async">` : `<span class="prod__ph">${icon(p.icono)}</span>`}
+            ${p.nuevo ? `<span class="badge">Nuevo</span>` : ""}
+          </span>
+          <span class="prod__t">
+            <small>${esc([p.marca, p.contenido].filter(Boolean).join(" · "))}</small>
+            <b class="prod__n">${esc(p.nombre)}</b>
+            <span class="prod__d">${esc(p.descripcion || "")}</span>
+            <span class="more">Ver detalle ${icon("arrow")}</span>
+          </span>
+        </button>
         <div class="prod__b">
-          <small>${esc(p.categoria)}${p.instalacion ? " · Con instalación" : ""}</small>
-          <h3>${esc(p.nombre)}</h3>
-          <p>${esc(p.descripcion || "")}</p>
           <div class="prod__f">
             <span class="price${p.precio ? "" : " price--ask"}">${p.precio ? cop.format(p.precio) : "Consultar precio"}</span>
             ${n ? `<span class="qty"><button type="button" data-dec="${p.id}" aria-label="Quitar uno">${icon("minus")}</button><b>${n}</b><button type="button" data-inc="${p.id}" aria-label="Agregar uno">${icon("plus")}</button></span>`
@@ -294,6 +299,24 @@
         </div>
       </article>`;
     }).join("");
+  }
+
+  /* ---------- Ficha del producto ---------- */
+  function openProduct(id) {
+    const p = PRODUCTOS.find((x) => x.id === id);
+    if (!p) return;
+    const n = cart[p.id] || 0, nombre = [p.nombre, p.marca].filter(Boolean).join(" ");
+    openSheet(`
+      ${p.foto ? `<img class="sheet__prod" src="${esc(p.foto)}" alt="${esc(nombre)}" width="900" height="900">` : ""}
+      <p class="kicker">${esc([p.marca || p.categoria, p.contenido].filter(Boolean).join(" · "))}</p>
+      <h3 id="sheetTitle">${esc(p.nombre)}</h3>
+      <p class="price${p.precio ? "" : " price--ask"}">${p.precio ? cop.format(p.precio) : "Consultar precio"}${p.instalacion ? " · Con instalación" : ""}</p>
+      <p>${esc(p.detalle || p.descripcion)}</p>
+      ${(p.puntos || []).length ? `<h4>Lo que debes saber</h4><ul class="checks">${p.puntos.map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
+      <div class="sheet__cta sheet__cta--2">
+        <button type="button" class="btn btn--dark btn--lg" data-add="${p.id}">${icon("plus")}${n ? `Agregar otro (${n})` : "Agregar"}</button>
+        <a class="btn btn--wa btn--lg" href="${wa(`Hola CEAUTOS, me interesa este producto: ${nombre} (${p.contenido || p.categoria}). ¿Qué precio tiene?`)}" target="_blank" rel="noopener">${icon("whatsapp")}Preguntar</a>
+      </div>`);
   }
 
   /* ---------- Pedido (se guarda entre páginas) ---------- */
@@ -320,13 +343,23 @@
   function updateCartLink() {
     const items = PRODUCTOS.filter((p) => cart[p.id]);
     const car = $("#cartCar").value.trim();
-    const lines = items.map((p) => `• ${cart[p.id]} x ${p.nombre}`).join("\n");
+    const lines = items.map((p) => `• ${cart[p.id]} x ${p.nombre}${p.marca ? ` ${p.marca}` : ""}`).join("\n");
     $("#cartSend").href = wa(`Hola CEAUTOS, quiero cotizar este pedido del catálogo:\n${lines}${car ? `\n\nMi carro: ${car}` : ""}`);
   }
   function bindCatalog() {
     document.addEventListener("click", (e) => {
       const c = e.target.closest("[data-cat]");
       if (c) { cat = c.dataset.cat; syncUrl({ cat: cat === "Todos" ? "" : cat }); renderChips(); renderProducts(); const b = $$("[data-cat]").find((x) => x.dataset.cat === cat); if (b) b.focus(); return; }
+      const ver = e.target.closest("[data-prod]"), add = e.target.closest("[data-add]");
+      if (ver) { openProduct(ver.dataset.prod); return; }
+      if (add) {
+        const p = PRODUCTOS.find((x) => x.id === add.dataset.add);
+        cart[p.id] = (cart[p.id] || 0) + 1;
+        saveCart(); renderProducts(); renderCart(); sheet.close();
+        toast(`${p.nombre} está en tu pedido`, "Ver pedido", () => { renderCart(); cartDlg.showModal(); });
+        bump($(".cartbtn")); bump($("#orderbar"));
+        return;
+      }
       const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
       if (inc || dec) {
         const id = inc ? inc.dataset.inc : dec.dataset.dec;
