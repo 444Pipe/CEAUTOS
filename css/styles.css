@@ -588,3 +588,31 @@ main:focus { outline: 0; }
 @media (min-width: 640px) and (max-width: 959.98px) { .svc--rail .svcc:nth-child(n+7) { display: none; } }
 @media (min-width: 960px) { .svc--rail .svcc:nth-child(n+5) { display: none; } }
 @keyframes heroIn { from { opacity: 0; transform: translateY(12px); } }
+
+/* ============================================================
+   Animación de entrada: el logo recibe base, color y acabado
+   ============================================================ */
+.splash { display: none; position: fixed; inset: 0; z-index: 200; overflow: hidden; }
+.intro .splash, .splash.out { display: block; }
+.splash.out { pointer-events: none; }
+.splash__o, .splash__w { position: absolute; inset: 0; }
+.splash__o { background: var(--orange); }
+.splash__w { background: #fff; display: grid; place-items: center; }
+.splash__logo { width: min(78vw, 520px); }
+.splash__n { position: relative; }
+.splash__logo img { display: block; width: 100%; height: auto; }
+.splash__base { opacity: .13; }
+.splash__c1, .splash__c2 { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, -15% 100%, 0 100%); }
+.splash__t { overflow: hidden; }
+.splash__t img { transform: translateY(105%); }
+.splash.go .splash__logo { animation: spLogo 1.5s cubic-bezier(.2, .7, .2, 1) both; }
+.splash.go .splash__c1 { animation: spPaint .75s cubic-bezier(.65, 0, .25, 1) .2s forwards; }
+.splash.go .splash__c2 { animation: spPaint .75s cubic-bezier(.65, 0, .25, 1) .55s forwards; }
+.splash.go .splash__t img { animation: spUp .5s cubic-bezier(.2, .8, .2, 1) 1.05s forwards; }
+.splash.out .splash__w { transform: translateY(-101%); transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
+.splash.out .splash__o { transform: translateY(-101%); transition: transform .6s cubic-bezier(.7, 0, .2, 1) .12s; }
+/* la portada espera a que termine la animación para entrar */
+.intro .hero__in > * { animation-play-state: paused; }
+@keyframes spLogo { from { transform: scale(1.12); } to { transform: none; } }
+@keyframes spPaint { to { clip-path: polygon(0 0, 115% 0, 100% 100%, 0 100%); } }
+@keyframes spUp { to { transform: none; } }

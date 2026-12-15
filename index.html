@@ -15,8 +15,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Animación de entrada: una vez por visita. No sale con "reducir movimiento" ni al llegar directo a una sección.
+    try {
+      if (!location.hash && !sessionStorage.getItem("ceautos_intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro");
+        sessionStorage.setItem("ceautos_intro", "1");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body data-page="inicio">
+<!-- ============ ANIMACIÓN DE ENTRADA: el logo se pinta ============ -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash__o"></div>
+  <div class="splash__w">
+    <div class="splash__logo">
+      <div class="splash__n">
+        <img class="splash__base" src="assets/img/intro-nombre.webp" alt="" width="900" height="98">
+        <img class="splash__c1" src="assets/img/intro-nombre-naranja.webp" alt="" width="900" height="98">
+        <img class="splash__c2" src="assets/img/intro-nombre.webp" alt="" width="900" height="98">
+      </div>
+      <div class="splash__t"><img src="assets/img/intro-lema.webp" alt="" width="900" height="49"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, el = document.getElementById("splash");
+    if (!root.classList.contains("intro")) { el.remove(); return; }
+    var fuera = false, evs = ["pointerdown", "wheel", "keydown"];
+    function salir() {
+      if (fuera) return;
+      fuera = true;
+      evs.forEach(function (n) { removeEventListener(n, salir); });
+      el.classList.add("out");
+      root.classList.remove("intro");
+      setTimeout(function () { el.remove(); }, 900);
+    }
+    function empezar() {
+      if (fuera || el.classList.contains("go")) return;
+      el.classList.add("go");
+      setTimeout(salir, 1950);
+    }
+    // tocar, deslizar o cualquier tecla la salta
+    evs.forEach(function (n) { addEventListener(n, salir, { passive: true }); });
+    // arranca cuando el logo está listo; si la red está lenta no espera más de 1 segundo
+    Promise.all([].map.call(el.querySelectorAll("img"), function (i) { return i.decode(); })).then(empezar, empezar);
+    setTimeout(empezar, 1000);
+  })();
+</script>
 <!-- El encabezado, el pie, la barra inferior y el pedido los agrega js/app.js en todas las páginas -->
 
 <main id="contenido" tabindex="-1">

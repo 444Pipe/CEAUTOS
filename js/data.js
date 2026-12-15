@@ -171,8 +171,6 @@ const SERVICIOS = [
     descripcion:
       "Además de dejar tu carro como nuevo, lo equipamos. Encuentra lujos y accesorios en nuestro catálogo y te los dejamos instalados en el mismo taller.",
     incluye: [
-      "Iluminación LED y exploradoras",
-      "Radios, cámaras y sensores",
       "Tapetes, forros y accesorios de interior",
       "Estribos, barras y accesorios exteriores",
     ],
@@ -187,18 +185,12 @@ const SERVICIOS = [
    foto:   ruta opcional, ej. "assets/productos/tapetes.jpg"
    nuevo / instalacion: etiquetas opcionales
    ------------------------------------------------------------ */
-const CATEGORIAS = ["Lujos", "Iluminación", "Audio y tecnología", "Interior", "Exterior", "Cuidado y brillo"];
+const CATEGORIAS = ["Lujos", "Interior", "Exterior", "Cuidado y brillo"];
 
 const PRODUCTOS = [
   { id: "p01", nombre: "Rines de lujo", categoria: "Lujos", precio: null, foto: "", icono: "wheel", instalacion: true, descripcion: "Diferentes diseños y medidas. Te asesoramos según tu carro." },
   { id: "p02", nombre: "Spoiler / alerón", categoria: "Lujos", precio: null, foto: "", icono: "gem", instalacion: true, descripcion: "Pintado del color de tu carro e instalado." },
   { id: "p03", nombre: "Persianas y deflectores", categoria: "Lujos", precio: null, foto: "", icono: "window", instalacion: true, descripcion: "Para vidrios laterales y panorámico trasero." },
-  { id: "p04", nombre: "Kit de luces LED", categoria: "Iluminación", precio: null, foto: "", icono: "bulb", instalacion: true, descripcion: "Mayor visibilidad y luz blanca para altas y bajas." },
-  { id: "p05", nombre: "Exploradoras", categoria: "Iluminación", precio: null, foto: "", icono: "bulb", instalacion: true, descripcion: "Con kit de instalación para tu referencia." },
-  { id: "p06", nombre: "Luces día (DRL)", categoria: "Iluminación", precio: null, foto: "", icono: "bulb", instalacion: true, descripcion: "Look moderno y más seguridad de día." },
-  { id: "p07", nombre: "Radio pantalla Android", categoria: "Audio y tecnología", precio: null, foto: "", icono: "screen", instalacion: true, descripcion: "Con marco a la medida, GPS y conexión al celular." },
-  { id: "p08", nombre: "Cámara de reversa", categoria: "Audio y tecnología", precio: null, foto: "", icono: "camera", instalacion: true, descripcion: "Parquea tranquilo, se conecta a tu pantalla." },
-  { id: "p09", nombre: "Sensores de parqueo", categoria: "Audio y tecnología", precio: null, foto: "", icono: "target", instalacion: true, descripcion: "Pintados del color del bómper." },
   { id: "p10", nombre: "Tapetes termoformados", categoria: "Interior", precio: null, foto: "", icono: "layers", descripcion: "A la medida de tu carro, fáciles de lavar." },
   { id: "p11", nombre: "Forros para cojinería", categoria: "Interior", precio: null, foto: "", icono: "layers", instalacion: true, descripcion: "Protege y renueva el interior." },
   { id: "p12", nombre: "Forro de timón", categoria: "Interior", precio: null, foto: "", icono: "wheel", descripcion: "Mejor agarre y mejor aspecto." },
