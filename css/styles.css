@@ -592,8 +592,9 @@ main:focus { outline: 0; }
 /* ============================================================
    Animación de entrada: el logo recibe base, color y acabado
    ============================================================ */
-.splash { display: none; position: fixed; inset: 0; z-index: 200; overflow: hidden; }
+.splash { --ritmo: 1; display: none; position: fixed; inset: 0; z-index: 200; overflow: hidden; }
 .intro .splash, .splash.out { display: block; }
+.splash--corta { --ritmo: .5; } /* al cambiar de pestaña va al doble de velocidad */
 .splash.out { pointer-events: none; }
 .splash__o, .splash__w { position: absolute; inset: 0; }
 .splash__o { background: var(--orange); }
@@ -605,10 +606,10 @@ main:focus { outline: 0; }
 .splash__c1, .splash__c2 { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, -15% 100%, 0 100%); }
 .splash__t { overflow: hidden; }
 .splash__t img { transform: translateY(105%); }
-.splash.go .splash__logo { animation: spLogo 1.5s cubic-bezier(.2, .7, .2, 1) both; }
-.splash.go .splash__c1 { animation: spPaint .75s cubic-bezier(.65, 0, .25, 1) .2s forwards; }
-.splash.go .splash__c2 { animation: spPaint .75s cubic-bezier(.65, 0, .25, 1) .55s forwards; }
-.splash.go .splash__t img { animation: spUp .5s cubic-bezier(.2, .8, .2, 1) 1.05s forwards; }
+.splash.go .splash__logo { animation: spLogo calc(1.5s * var(--ritmo)) cubic-bezier(.2, .7, .2, 1) both; }
+.splash.go .splash__c1 { animation: spPaint calc(.75s * var(--ritmo)) cubic-bezier(.65, 0, .25, 1) calc(.2s * var(--ritmo)) forwards; }
+.splash.go .splash__c2 { animation: spPaint calc(.75s * var(--ritmo)) cubic-bezier(.65, 0, .25, 1) calc(.55s * var(--ritmo)) forwards; }
+.splash.go .splash__t img { animation: spUp calc(.5s * var(--ritmo)) cubic-bezier(.2, .8, .2, 1) calc(1.05s * var(--ritmo)) forwards; }
 .splash.out .splash__w { transform: translateY(-101%); transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
 .splash.out .splash__o { transform: translateY(-101%); transition: transform .6s cubic-bezier(.7, 0, .2, 1) .12s; }
 /* la portada espera a que termine la animación para entrar */
