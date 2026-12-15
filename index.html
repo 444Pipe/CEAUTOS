@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CEAUTOS · Pintura, latonería y accesorios para tu carro en Villavicencio</title>
-  <meta name="description" content="CEAUTOS Auto Total Shop: centro de reparación de carrocería y pintura automotriz en Villavicencio. Latonería, PDR, PPF, polarizado, lujos y accesorios.">
+  <title>CEAUTOS · Pintura, latonería, lujos y accesorios 4x4 en Villavicencio</title>
+  <meta name="description" content="CEAUTOS Auto Total Shop en Villavicencio: pintura y latonería, PPF, polarizado, lujos y accesorios 4x4. Distribuidores oficiales de Meguiar's.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="CEAUTOS · Pintura, latonería y accesorios para tu carro en Villavicencio">
-  <meta property="og:description" content="CEAUTOS Auto Total Shop: centro de reparación de carrocería y pintura automotriz en Villavicencio. Latonería, PDR, PPF, polarizado, lujos y accesorios.">
+  <meta property="og:title" content="CEAUTOS · Pintura, latonería, lujos y accesorios 4x4 en Villavicencio">
+  <meta property="og:description" content="CEAUTOS Auto Total Shop en Villavicencio: pintura y latonería, PPF, polarizado, lujos y accesorios 4x4. Distribuidores oficiales de Meguiar's.">
   <meta property="og:image" content="assets/img/banner-ceautos.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/portada-movil.webp" media="(max-width: 639.98px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/portada-ancha.webp" media="(min-width: 640px)" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="inicio">
@@ -23,32 +24,130 @@
 
 <main id="contenido" tabindex="-1">
 <noscript><p class="noscript">Esta página necesita JavaScript para mostrar el catálogo y los botones de WhatsApp. Actívalo en tu navegador o escríbenos al 315&nbsp;066&nbsp;8425.</p></noscript>
-<!-- ============ INICIO: videos del taller ============ -->
+<!-- ============ INICIO ============ -->
 <section class="hero" id="inicio">
-  <!-- Celular: el carro atraviesa una ola de pintura (js/app.js, accion). Si el video no puede verse, queda la foto -->
+  <!-- El carro atraviesa una ola de pintura (js/app.js, accion). Si el video no puede verse, queda la foto -->
   <div class="accion" id="accion">
     <div class="accion__m">
-      <picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/img/portada-movil.webp" alt="Carro gris que atraviesa una ola de pintura naranja y sale brillante, con placa de CEAUTOS" width="1080" height="1910"></picture>
-      <video muted playsinline preload="none" width="720" height="1280" data-src="assets/video/portada-movil.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+      <picture><source media="(min-width: 640px)" srcset="assets/img/portada-ancha.webp" width="1920" height="1086"><img src="assets/img/portada-movil.webp" alt="Carro gris que atraviesa una ola de pintura naranja y sale brillante, con placa de CEAUTOS" width="1080" height="1910"></picture>
+      <video muted playsinline preload="none" data-src="assets/video/portada-movil.mp4" data-ancho="assets/video/portada-ancha.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
     </div>
     <button class="accion__p" type="button" aria-label="Pausar el video de la portada" hidden><span data-icon="pause"></span></button>
   </div>
   <div class="wrap hero__in">
-    <p class="eyebrow"><span data-icon="pin"></span> Villavicencio · Barrio El Emporio</p>
-    <h1>Deja tu carro <span class="hl">como nuevo</span></h1>
-    <p class="hero__sub">Centro de reparación de carrocería y pintura automotriz.
-      <span class="rot" aria-hidden="true"><span class="rot__w" id="rot">Pintura</span></span>
-    </p>
-    <p class="hero__lead">Pintura y latonería en Villavicencio</p>
+    <h1>Deja tu carro <span>como nuevo</span></h1>
+    <p class="hero__lead">Pintura, latonería, lujos y 4x4<span class="hero__mas"> en Villavicencio. Todo lo que tu carro necesita, en un solo taller.</span></p>
     <div class="hero__cta">
-      <a class="btn btn--wa btn--lg" id="portadaWa" data-wa="Hola CEAUTOS, quiero cotizar un trabajo para mi carro." target="_blank" rel="noopener">
+      <a class="btn btn--dark btn--lg" id="portadaWa" data-wa="Hola CEAUTOS, quiero cotizar un trabajo para mi carro." target="_blank" rel="noopener">
         <span data-icon="whatsapp"></span>Cotiza por WhatsApp
       </a>
-      <a class="btn btn--light btn--lg" href="servicios.html">Ver servicios <span data-icon="arrow"></span></a>
+      <a class="btn btn--ghost btn--lg" href="servicios.html">Ver servicios</a>
     </div>
-    <p class="hero__tip"><span data-icon="camera"></span> Envíanos fotos del daño y te cotizamos sin que tengas que venir.</p>
+    <p class="hero__meg"><img src="assets/marcas/meguiars.webp" alt="" height="52"> <span>Distribuidores oficiales<br>de Meguiar's</span></p>
   </div>
-  <!-- Videos: en celular, carrusel que se desliza con el dedo; desde tablet, los tres juntos de fondo -->
+</section>
+
+<!-- ============ SERVICIOS (resumen) ============ -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <h2>Todo para tu carro, <span class="hl">en un solo taller</span></h2>
+    </header>
+    <div class="feat" id="serviciosDestacados"></div>
+    <div class="svc svc--rail" id="serviciosLista" data-limit="8"></div>
+    <p class="seemore"><a class="btn btn--dark btn--lg" href="servicios.html"><span>Ver los <span data-t="nServicios"></span> servicios</span></a></p>
+  </div>
+</section>
+
+<!-- ============ LUJOS Y 4X4: la foto tiene puntos que se tocan (js/app.js, equipar) ============ -->
+<section class="sec eq" id="lujos-4x4">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <h2>Lujos y accesorios <span class="hl">4x4</span></h2>
+      <p>Para la ciudad, la finca o la trocha. Toca la camioneta y mira qué le puedes poner a la tuya.</p>
+    </header>
+  </div>
+  <div class="eq__foto" id="equipo">
+    <div class="eq__carro">
+      <img src="assets/img/lujos-4x4.webp" alt="Camioneta naranja equipada con snorkel, barra LED, portaequipaje, exploradoras, bómper con winche, suspensión elevada y estribos" loading="lazy" width="1500" height="996">
+      <div role="group" aria-label="Accesorios de la camioneta">
+        <button type="button" class="eq__p" data-eq="0" style="left:29%;top:17%" aria-label="Snorkel" aria-pressed="false"></button>
+        <button type="button" class="eq__p" data-eq="1" style="left:50%;top:16%" aria-label="Barra LED" aria-pressed="false"></button>
+        <button type="button" class="eq__p" data-eq="2" style="left:71%;top:11%" aria-label="Portaequipaje" aria-pressed="false"></button>
+        <button type="button" class="eq__p" data-eq="3" style="left:21.5%;top:47%" aria-label="Exploradoras" aria-pressed="false"></button>
+        <button type="button" class="eq__p" data-eq="4" style="left:38%;top:59%" aria-label="Bómper y winche" aria-pressed="true"></button>
+        <button type="button" class="eq__p" data-eq="5" style="left:50%;top:70%" aria-label="Suspensión" aria-pressed="false"></button>
+        <button type="button" class="eq__p" data-eq="6" style="left:76%;top:69%" aria-label="Estribos" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="chips eq__chips" role="group" aria-label="Elige un accesorio">
+        <button type="button" class="chip" data-eq="4" data-txt="Protege el frente y te saca del barro." aria-pressed="true">Bómper y winche</button>
+        <button type="button" class="chip" data-eq="0" data-txt="Para que el motor tome aire limpio lejos del agua y del polvo." aria-pressed="false">Snorkel</button>
+        <button type="button" class="chip" data-eq="1" data-txt="Luz de sobra para trocha, finca y carretera de noche." aria-pressed="false">Barra LED</button>
+        <button type="button" class="chip" data-eq="2" data-txt="Más espacio para el viaje, la herramienta o el equipo." aria-pressed="false">Portaequipaje</button>
+        <button type="button" class="chip" data-eq="3" data-txt="Apoyo de luz donde las farolas no alcanzan." aria-pressed="false">Exploradoras</button>
+        <button type="button" class="chip" data-eq="5" data-txt="Más altura y mejor manejo en terreno difícil." aria-pressed="false">Suspensión</button>
+        <button type="button" class="chip" data-eq="6" data-txt="Suben fácil los pasajeros y cuidan los bajos." aria-pressed="false">Estribos</button>
+    </div>
+    <div class="eq__info">
+      <p aria-live="polite"><b id="eqNombre">Bómper y winche</b> <span id="eqTexto">Protege el frente y te saca del barro.</span></p>
+      <a class="btn btn--dark btn--lg" id="eqWa" data-wa="Hola CEAUTOS, quiero cotizar para mi camioneta: Bómper y winche. Mi carro es: " target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span>Cotizar este accesorio</span></a>
+    </div>
+    <p class="eq__nota">También tapetes, forros, películas y lujos para automóvil. Imagen ilustrativa; te confirmamos referencias y disponibilidad para tu carro.</p>
+  </div>
+</section>
+
+<!-- ============ MEGUIAR'S ============ -->
+<section class="meg" id="meguiars">
+  <div class="wrap meg__in">
+    <div class="meg__txt reveal">
+      <img class="meg__logo" src="assets/marcas/meguiars.webp" alt="Meguiar's" loading="lazy" height="96">
+      <h2>Distribuidores oficiales de Meguiar's</h2>
+      <p>La marca que usan los que de verdad cuidan la pintura. Producto original para lavar, brillar y proteger tu carro por dentro y por fuera.</p>
+      <a class="btn btn--dark btn--lg" href="catalogo.html?q=Meguiar%27s">Ver productos Meguiar's</a>
+    </div>
+    <ul class="meg__fila" id="megFila">
+      <li><button type="button" data-prod="meguiars-ultimate-compound" aria-label="Ver Ultimate Compound de Meguiar's"><img src="assets/meguiars/ultimate-compound.webp" alt="" loading="lazy" height="640"></button></li>
+      <li><button type="button" data-prod="meguiars-cleaner-wax" aria-label="Ver Cleaner Wax de Meguiar's"><img src="assets/meguiars/cleaner-wax.webp" alt="" loading="lazy" height="640"></button></li>
+      <li><button type="button" data-prod="meguiars-quik-interior-detailer" aria-label="Ver Quik Interior Detailer de Meguiar's"><img src="assets/meguiars/quik-interior-detailer.webp" alt="" loading="lazy" height="640"></button></li>
+      <li><button type="button" data-prod="meguiars-gold-class-rich-leather" aria-label="Ver Gold Class Rich Leather de Meguiar's"><img src="assets/meguiars/gold-class-rich-leather.webp" alt="" loading="lazy" height="640"></button></li>
+      <li><button type="button" data-prod="meguiars-ultimate-protectant" aria-label="Ver Ultimate Protectant de Meguiar's"><img src="assets/meguiars/ultimate-protectant.webp" alt="" loading="lazy" height="640"></button></li>
+      <li><button type="button" data-prod="meguiars-natural-shine" aria-label="Ver Natural Shine Protectant de Meguiar's"><img src="assets/meguiars/natural-shine.webp" alt="" loading="lazy" height="640"></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CATÁLOGO (muestra) ============ -->
+<section class="sec" id="catalogo">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <h2>Llévate los productos <span class="hl">para tu carro</span></h2>
+      <p>Agrega lo que quieras a tu pedido y envíanoslo por WhatsApp.</p>
+    </header>
+    <div class="chips chips--links" id="chips" aria-label="Categorías"></div>
+    <div class="prods prods--preview" id="productos" data-limit="8"></div>
+    <p class="seemore"><a class="btn btn--dark btn--lg" href="catalogo.html"><span>Ver catálogo completo (<span data-t="nProductos"></span>)</span></a></p>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS (resumen) con los videos del taller ============ -->
+<section class="sec taller" id="nosotros">
+  <div class="wrap taller__in">
+    <div class="about__txt reveal">
+      <h2>El mejor servicio <span class="hl">de Villavicencio</span></h2>
+      <p>Somos un equipo llanero apasionado por los carros. Empezamos con pintura y latonería y hoy somos un <b>Auto Total Shop</b>: reparamos, protegemos, embellecemos y equipamos tu carro, desde un retoque hasta un montaje 4x4 completo.</p>
+      <ul class="checks">
+        <li><span data-icon="check"></span><span>Especialistas en pintura y latonería</span></li>
+        <li><span data-icon="check"></span><span>Lujos y accesorios 4x4 instalados aquí mismo</span></li>
+        <li><span data-icon="check"></span><span>Distribuidores oficiales de Meguiar's</span></li>
+        <li><span data-icon="check"></span><span>Cotización clara antes de empezar</span></li>
+      </ul>
+      <a class="btn btn--dark btn--lg" href="nosotros.html">Conócenos</a>
+    </div>
+    <div class="taller__v">
+  <!-- Videos: en celular, carrusel que se desliza con el dedo; desde tablet, los tres a la vez -->
   <div class="hero__vids" id="heroVids">
     <figure class="hero__card" data-card="0">
       <video class="hero__v hero__v--local" muted playsinline preload="none" width="720" height="1280" poster="assets/video/hero-local.webp" data-src="assets/video/hero-local.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
@@ -67,52 +166,7 @@
     <div class="hero__bars" role="group" aria-label="Elegir video"><button type="button" data-hv="0" aria-label="Ver video 1 de 3"><span><i></i></span></button><button type="button" data-hv="1" aria-label="Ver video 2 de 3"><span><i></i></span></button><button type="button" data-hv="2" aria-label="Ver video 3 de 3"><span><i></i></span></button></div>
     <button class="hero__pause" type="button" id="heroPause" aria-pressed="false" aria-label="Pausar videos"><span data-icon="pause"></span></button>
   </div>
-  <div class="stripes" aria-hidden="true"></div>
-</section>
-
-<!-- ============ SERVICIOS (resumen) ============ -->
-<section class="sec" id="servicios">
-  <div class="wrap">
-    <header class="sec__head reveal">
-      <p class="kicker">Servicios</p>
-      <h2>Todo para tu carro, <span class="hl">en un solo taller</span></h2>
-    </header>
-    <div class="feat" id="serviciosDestacados"></div>
-    <div class="svc svc--rail" id="serviciosLista" data-limit="8"></div>
-    <p class="seemore"><a class="btn btn--dark btn--lg" href="servicios.html"><span>Ver los <span data-t="nServicios"></span> servicios</span> <span data-icon="arrow"></span></a></p>
-  </div>
-</section>
-
-<!-- ============ NOSOTROS (resumen) ============ -->
-<section class="sec sec--line" id="nosotros">
-  <div class="wrap about">
-    <img class="about__img reveal" src="assets/img/taller-ceautos.webp" alt="El taller CEAUTOS en el barrio El Emporio" loading="lazy" width="1284" height="723">
-    <div class="about__txt reveal">
-      <p class="kicker">Nosotros</p>
-      <h2>El mejor servicio <span class="hl">de Villavicencio</span></h2>
-      <p>Somos un equipo llanero apasionado por los carros. Empezamos como taller de pintura y latonería y hoy somos un <b>Auto Total Shop</b>: reparamos, protegemos, embellecemos y equipamos tu vehículo en un solo lugar.</p>
-      <p>Tratamos cada carro como si fuera el nuestro y no lo entregamos hasta que quede como nuevo.</p>
-      <ul class="checks">
-        <li><span data-icon="check"></span><span>Especialistas en pintura y latonería</span></li>
-        <li><span data-icon="check"></span><span>Cotización clara antes de empezar</span></li>
-        <li><span data-icon="check"></span><span>Te contamos el avance de tu carro</span></li>
-      </ul>
-      <a class="btn btn--primary btn--lg" href="nosotros.html">Conócenos <span data-icon="arrow"></span></a>
     </div>
-  </div>
-</section>
-
-<!-- ============ CATÁLOGO (muestra) ============ -->
-<section class="sec" id="catalogo">
-  <div class="wrap">
-    <header class="sec__head reveal">
-      <p class="kicker">Catálogo</p>
-      <h2>Productos para tu carro</h2>
-      <p>Algunos de nuestros productos. Agrégalos a tu pedido y envíanoslo por WhatsApp.</p>
-    </header>
-    <div class="chips chips--links" id="chips" aria-label="Categorías"></div>
-    <div class="prods prods--preview" id="productos" data-limit="8"></div>
-    <p class="seemore"><a class="btn btn--dark btn--lg" href="catalogo.html"><span>Ver catálogo completo (<span data-t="nProductos"></span>)</span> <span data-icon="arrow"></span></a></p>
   </div>
 </section>
 
@@ -120,7 +174,6 @@
 <section class="sec sec--brands" id="marcas">
   <div class="wrap">
     <header class="sec__head sec__head--center reveal">
-      <p class="kicker">Marcas</p>
       <h2>Trabajamos con las mejores marcas</h2>
     </header>
     <ul class="brands" id="marcasLista"></ul>
@@ -131,7 +184,6 @@
 <section class="sec" id="ubicacion">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="kicker">Ubicación</p>
       <h2>Visítanos en <span class="hl">El Emporio</span></h2>
     </header>
     <div class="loc">

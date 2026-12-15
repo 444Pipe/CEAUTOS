@@ -165,16 +165,20 @@ const SERVICIOS = [
   {
     id: "lujos",
     icono: "gem",
-    nombre: "Lujos y accesorios",
+    nombre: "Lujos y accesorios 4x4",
     etiqueta: "Personaliza",
-    resumen: "Vendemos e instalamos lujos y accesorios para que tu carro quede a tu estilo.",
+    destacado: true,
+    resumen: "Equipamos tu carro o camioneta: bómpers, exploradoras, suspensión, estribos y todo tipo de lujos, con instalación.",
     descripcion:
-      "Además de dejar tu carro como nuevo, lo equipamos. Encuentra lujos y accesorios en nuestro catálogo y te los dejamos instalados en el mismo taller.",
+      "Además de dejar tu carro como nuevo, lo equipamos. Manejamos lujos para automóvil y accesorios 4x4 para camioneta, y te los dejamos instalados en el mismo taller. Cuéntanos qué carro tienes y te decimos qué le queda.",
     incluye: [
-      "Tapetes, forros y accesorios de interior",
-      "Estribos, barras y accesorios exteriores",
+      "Bómpers, winches, exploradoras y barras LED",
+      "Suspensión y elevación",
+      "Estribos, barras, snorkel y portaequipajes",
+      "Tiros de arrastre y accesorios de remolque",
+      "Tapetes, forros y lujos de interior y exterior",
     ],
-    ideal: "Quien quiere estrenar carro sin cambiar de carro.",
+    ideal: "Camionetas de trabajo y trocha, y quien quiere un carro a su estilo.",
     verCatalogo: true,
   },
 ];
@@ -448,7 +452,7 @@ const PRODUCTOS = [
    tipo: texto corto bajo el logo (déjalo en "" para no mostrar nada)
    ------------------------------------------------------------ */
 const MARCAS = [
-  { nombre: "Meguiar's", logo: "assets/marcas/meguiars.webp", tipo: "Cuidado y brillo" },
+  { nombre: "Meguiar's", logo: "assets/marcas/meguiars.webp", tipo: "Distribuidores oficiales" },
   { nombre: "SunTek", logo: "assets/marcas/suntek.webp", tipo: "Películas y PPF" },
   { nombre: "Dobinsons", logo: "assets/marcas/dobinsons.webp", tipo: "Suspensión" },
   { nombre: "Tesche", logo: "assets/marcas/tesche.webp", tipo: "" },

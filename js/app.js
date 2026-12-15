@@ -61,7 +61,7 @@
     const cur = (l) => (l.id === PAGE ? ' aria-current="page" class="on"' : "");
     document.body.insertAdjacentHTML("afterbegin", `
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="topbar${PAGE === "inicio" ? "" : " is-solid is-fixed"}" id="topbar">
+<header class="topbar is-solid is-fixed" id="topbar">
   <div class="wrap topbar__in">
     <a href="index.html" class="brand" aria-label="CEAUTOS, inicio" translate="no">
       <img class="brand__w" src="assets/img/logo-ceautos.png" alt="CEAUTOS Auto Total Shop" width="900" height="147">
@@ -82,7 +82,7 @@
     document.body.insertAdjacentHTML("beforeend", `
 <section class="cta">
   <div class="wrap cta__in">
-    <h2>¿Un golpe, un rayón o ganas de estrenar?</h2>
+    <h2>¿Un golpe, un rayón o ganas de equiparlo?</h2>
     <p>Escríbenos y te respondemos con la cotización.</p>
     <a class="btn btn--dark btn--lg" data-wa="Hola CEAUTOS, quiero una cotización." target="_blank" rel="noopener">
       <span data-icon="whatsapp"></span><span data-t="telefono"></span>
@@ -93,7 +93,7 @@
   <div class="wrap foot__in">
     <img src="assets/img/logo-ceautos.png" alt="CEAUTOS Auto Total Shop" width="900" height="147" loading="lazy">
     <nav class="foot__nav" aria-label="Pie">${LINKS.map((l) => `<a href="${l.href}">${l.largo || l.txt}</a>`).join("")}</nav>
-    <p>Centro de reparación de carrocería y pintura automotriz.<br><span data-t="direccionCompleta"></span></p>
+    <p>Pintura, latonería, lujos y accesorios 4x4.<br>Distribuidores oficiales de Meguiar's.<br><span data-t="direccionCompleta"></span></p>
     <div class="social">
       <a href="${esc(NEGOCIO.redes.instagram)}" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
       <a href="${esc(NEGOCIO.redes.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok"><span data-icon="tiktok"></span></a>
@@ -397,11 +397,6 @@
   function bindNav() {
     const top = $("#topbar");
     if (PAGE === "inicio") {
-      const movil = matchMedia("(max-width: 639.98px)");
-      const onScroll = () => top.classList.toggle("is-solid", movil.matches || window.scrollY > 12);
-      onScroll();
-      movil.addEventListener("change", onScroll);
-      window.addEventListener("scroll", onScroll, { passive: true });
       // en el inicio, la pestaña "Ubicación" se marca al llegar a esa sección
       const ub = $("#ubicacion"), tabs = $$(".tabbar a");
       if (ub && "IntersectionObserver" in window) {
@@ -436,7 +431,7 @@
     }, 2200);
   }
 
-  /* ---------- Portada en celular: el carro atraviesa la pintura ---------- */
+  /* ---------- Portada: el carro atraviesa la pintura ---------- */
   function accion() {
     const el = $("#accion"), wsp = $("#portadaWa");
     if (!el) return;
@@ -446,11 +441,11 @@
       new IntersectionObserver(([en]) => document.body.classList.toggle("en-portada", en.isIntersecting), { rootMargin: "-60px 0px 0px" }).observe(wsp);
     }
     const conn = navigator.connection || {};
-    if (!matchMedia("(max-width: 639.98px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches || conn.saveData) return;   // queda la foto
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || conn.saveData) return;   // queda la foto
     const v = $("video", el), btn = $(".accion__p", el);
     const VUELTA = 5.05;                           // segundo desde el que se repite la parte en cámara lenta
     let pausa = false, visto = true, vivo = false;
-    v.preload = "auto"; v.src = v.dataset.src; v.load();
+    v.preload = "auto"; v.src = matchMedia("(min-width: 640px)").matches ? v.dataset.ancho : v.dataset.src; v.load();
     const seguir = () => { if (!vivo) return; if (pausa || !visto || document.hidden) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
     const foto = () => { el.classList.remove("espera"); };
     const arrancar = () => {
@@ -473,7 +468,41 @@
     if (document.documentElement.classList.contains("intro")) { el.classList.add("espera"); document.addEventListener("intro:fin", arrancar, { once: true }); } else arrancar();
   }
 
-  /* ---------- Videos del hero ---------- */
+  /* ---------- Lujos y 4x4: puntos sobre la camioneta ---------- */
+  function equipar() {
+    const sec = $("#lujos-4x4");
+    if (!sec) return;
+    const chips = $$(".eq__chips [data-eq]", sec), todos = $$("[data-eq]", sec), wsp = $("#eqWa"), rail = $(".eq__chips", sec), calm = matchMedia("(prefers-reduced-motion: reduce)");
+    todos.forEach((b) => b.addEventListener("click", () => {
+      const c = chips.find((x) => x.dataset.eq === b.dataset.eq), n = c.textContent;
+      todos.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.eq === b.dataset.eq)));
+      $("#eqNombre").textContent = n; $("#eqTexto").textContent = c.dataset.txt;
+      wsp.dataset.wa = `Hola CEAUTOS, quiero cotizar para mi camioneta: ${n}. Mi carro es: `; wsp.href = wa(wsp.dataset.wa);
+      rail.scrollTo({ left: c.offsetLeft - rail.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+    }));
+    if (calm.matches || !("IntersectionObserver" in window)) return;
+    // la camioneta entra rodando desde la derecha a medida que se baja
+    const foto = $("#equipo"), carro = $(".eq__carro", sec);
+    let tick = false;
+    const mover = () => {
+      tick = false;
+      const r = foto.getBoundingClientRect(), k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .62))), e = 1 - Math.pow(1 - k, 3);
+      carro.style.setProperty("--x", (1 - e) * 70 + "vw");
+      if (k > .97) sec.classList.add("vista");
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(mover); } }, { passive: true });
+    addEventListener("resize", mover);
+    mover();
+  }
+  function meguiars() {
+    const f = $("#megFila");
+    if (!f) return;
+    if (!("IntersectionObserver" in window)) { f.classList.add("in"); return; }
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { f.classList.add("in"); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(f);
+  }
+
+  /* ---------- Videos del taller ---------- */
   function heroVideos() {
     const vids = $$(".hero__v"), btn = $("#heroPause"), hero = $(".hero");
     if (!vids.length || !btn) return;
@@ -616,6 +645,8 @@
   bindReveal();
   rotator();
   accion();
+  equipar();
+  meguiars();
   heroVideos();
   progress();
   serviceSpy();
