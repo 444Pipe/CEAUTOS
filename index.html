@@ -27,7 +27,7 @@
 <!-- ============ INICIO: videos del taller ============ -->
 <section class="hero" id="inicio">
   <!-- Celular: antes y después de una camioneta del taller; la línea se arrastra con el dedo -->
-  <div class="ba" id="antesDespues">
+  <div class="ba ba--hero" data-ba>
     <picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="ba__img" src="assets/img/hero-antes.webp" alt="Antes: camioneta desarmada en el taller, sin trompa y con el motor a la vista" width="720" height="900" draggable="false"></picture>
     <picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="ba__img ba__img--d" src="assets/img/hero-despues.webp" alt="Después: camioneta terminada, armada y pintada, con placa de CEAUTOS" width="720" height="900" draggable="false"></picture>
     <span class="ba__tag ba__tag--a" aria-hidden="true">Antes</span>
@@ -71,6 +71,29 @@
     <button class="hero__pause" type="button" id="heroPause" aria-pressed="false" aria-label="Pausar videos"><span data-icon="pause"></span></button>
   </div>
   <div class="stripes" aria-hidden="true"></div>
+</section>
+
+<!-- ============ ANTES Y DESPUÉS: carro estrellado y reparado (imágenes ilustrativas) ============ -->
+<section class="sec" id="antes-y-despues">
+  <div class="wrap choque">
+    <div class="choque__txt">
+      <h2>Llega estrellado, sale como nuevo</h2>
+      <p>Desliza la barra y mira la diferencia. Enderezamos la lata, cambiamos lo que no tiene arreglo y pintamos igualando el color.</p>
+    </div>
+    <figure class="choque__fig">
+      <div class="ba" data-ba>
+        <img class="ba__img" src="assets/img/choque-antes.webp" alt="Antes: carro rojo estrellado, con el capó doblado, el bómper roto y el panorámico quebrado" loading="lazy" width="1168" height="880" draggable="false">
+        <img class="ba__img ba__img--d" src="assets/img/choque-despues.webp" alt="Después: el mismo carro rojo reparado y recién pintado" loading="lazy" width="1168" height="880" draggable="false">
+        <span class="ba__tag ba__tag--a" aria-hidden="true">Antes</span>
+        <span class="ba__tag ba__tag--d" aria-hidden="true">Después</span>
+        <span class="ba__line" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar el carro estrellado y el carro reparado">
+        <span class="ba__grip" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5"/></svg></span>
+      </div>
+      <figcaption>Imágenes ilustrativas</figcaption>
+    </figure>
+    <a class="btn btn--wa btn--lg choque__cta" data-wa="Hola CEAUTOS, mi carro tuvo un choque y quiero cotizar la reparación. Les envío fotos." target="_blank" rel="noopener"><span data-icon="whatsapp"></span>Envía fotos del choque</a>
+  </div>
 </section>
 
 <!-- ============ SERVICIOS (resumen) ============ -->

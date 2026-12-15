@@ -542,25 +542,45 @@ main:focus { outline: 0; }
    ============================================================ */
 .hero__card, .hero__ctrl { display: contents; }
 .hero__card figcaption { display: none; }
-.ba, .hero__lead { display: none; }
+.ba--hero, .hero__lead { display: none; }
+
+/* antes y después: --p es la posición de la línea, --s su inclinación */
+.ba { --p: 50%; --s: 26px; position: relative; overflow: hidden; background: var(--bg2); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; pointer-events: none; }
+.ba__img--d { clip-path: polygon(calc(var(--p) + var(--s)) 0, 200% 0, 200% 100%, calc(var(--p) - var(--s)) 100%); }
+.ba__line { position: absolute; inset: 0; background: var(--orange); clip-path: polygon(calc(var(--p) + var(--s) - 3px) 0, calc(var(--p) + var(--s) + 3px) 0, calc(var(--p) - var(--s) + 3px) 100%, calc(var(--p) - var(--s) - 3px) 100%); pointer-events: none; }
+.ba__grip { position: absolute; left: clamp(30px, var(--p), calc(100% - 30px)); top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--black); pointer-events: none; }
+.ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.ba__range:focus-visible + .ba__grip { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--black); }
+.ba__tag { position: absolute; top: .8rem; padding: .3em .7em; border-radius: 7px; background: #fff; color: var(--black); font-size: .85rem; font-weight: 700; pointer-events: none; }
+.ba__tag--a { left: 1rem; opacity: var(--ta, 1); }
+.ba__tag--d { right: 1rem; opacity: var(--td, 1); }
+
+/* sección del carro estrellado */
+.choque { display: grid; gap: 1.2rem; }
+.choque__txt p { margin-top: .6rem; color: var(--muted); max-width: 34rem; }
+.choque__fig { margin: 0 -1rem; }
+.choque__fig .ba { aspect-ratio: 1168 / 880; }
+.choque__fig figcaption { padding: .45rem 1rem 0; color: var(--muted); font-size: .8rem; }
+@media (min-width: 640px) {
+  .choque__fig { margin-inline: 0; }
+  .choque__fig .ba { --s: 44px; border-radius: var(--r); }
+  .choque__fig figcaption { padding-inline: 0; }
+  .choque__cta { justify-self: start; }
+}
+@media (min-width: 960px) {
+  .choque { grid-template-columns: 5fr 8fr; grid-template-rows: 1fr auto auto 1fr; gap: 0 3rem; }
+  .choque__txt { grid-area: 2 / 1; }
+  .choque__cta { grid-area: 3 / 1; margin-top: 1.5rem; }
+  .choque__fig { grid-area: 1 / 2 / -1; }
+}
 
 @media (max-width: 639.98px) {
   .hero { display: block; min-height: 0; background: #fff; color: var(--text); padding-top: calc(var(--top) + env(safe-area-inset-top, 0px)); }
   .hero::before, .hero::after { display: none; }
   .hero :focus-visible { outline-color: var(--black); }
 
-  /* antes y después: --p es la posición de la línea, --s su inclinación */
-  .ba { --p: 33%; --s: 26px; display: block; position: relative; height: clamp(270px, calc(100svh - var(--top) - var(--tabbar) - var(--safe) - env(safe-area-inset-top, 0px) - 298px), 500px); overflow: hidden; background: var(--bg2); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  .ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; pointer-events: none; }
-  .ba__img--d { clip-path: polygon(calc(var(--p) + var(--s)) 0, 200% 0, 200% 100%, calc(var(--p) - var(--s)) 100%); }
-  .ba__line { position: absolute; inset: 0; background: var(--orange); clip-path: polygon(calc(var(--p) + var(--s) - 3px) 0, calc(var(--p) + var(--s) + 3px) 0, calc(var(--p) - var(--s) + 3px) 100%, calc(var(--p) - var(--s) - 3px) 100%); pointer-events: none; }
-  .ba__grip { position: absolute; left: clamp(30px, var(--p), calc(100% - 30px)); top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--black); pointer-events: none; }
-  .ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
-  .ba__range:focus-visible + .ba__grip { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--black); }
-  .ba__tag { position: absolute; top: .8rem; padding: .3em .7em; border-radius: 7px; background: #fff; color: var(--black); font-size: .85rem; font-weight: 700; pointer-events: none; }
-  .ba__tag--a { left: 1rem; opacity: var(--ta, 1); }
-  .ba__tag--d { right: 1rem; opacity: var(--td, 1); }
-
+  .ba--hero { --p: 33%; display: block; height: clamp(270px, calc(100svh - var(--top) - var(--tabbar) - var(--safe) - env(safe-area-inset-top, 0px) - 298px), 500px); }
   .hero__in { width: 100%; max-width: none; margin: 0; padding: 1.15rem 1rem 1.2rem; background: var(--orange); color: var(--black); }
   .hero .eyebrow, .hero__in .hero__sub { display: none; }
   .en-portada .fab { visibility: hidden; } /* la portada ya trae su botón de WhatsApp */

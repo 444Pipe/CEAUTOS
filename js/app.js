@@ -436,12 +436,11 @@
     }, 2200);
   }
 
-  /* ---------- Portada en celular: antes y después ---------- */
-  function beforeAfter() {
-    const box = $("#antesDespues");
-    if (!box) return;
+  /* ---------- Antes y después: portada en celular y sección del choque ---------- */
+  function beforeAfter(box) {
+    const hero = box.classList.contains("ba--hero");
     const range = $(".ba__range", box);
-    const HOME = 33;                              // donde descansa la línea: deja ver completa la placa
+    const HOME = hero ? 33 : 50;                  // donde descansa la línea; en la portada deja ver completa la placa
     let p = HOME, raf = 0;
     const set = (v) => {                          // v: en qué % del ancho va la línea
       p = Math.max(0, Math.min(100, v));
@@ -464,15 +463,18 @@
       };
       raf = requestAnimationFrame(step);
     }
-    // entrada: se ve desarmada, la línea la barre hasta dejarla terminada y vuelve un poco
-    if (!calm.matches && matchMedia("(max-width: 639.98px)").matches) {
+    // entrada: se ve dañado, la línea lo barre hasta dejarlo terminado y vuelve a su sitio
+    if (!calm.matches && "IntersectionObserver" in window && (!hero || matchMedia("(max-width: 639.98px)").matches)) {
       set(112);
       let touched = false, wait = 0;
       const run = () => { wait = setTimeout(() => { if (!touched) to(0, 1300, () => { wait = setTimeout(() => { if (!touched) to(HOME, 750); }, 650); }); }, 450); };
       const off = () => { touched = true; clearTimeout(wait); };
       box.addEventListener("pointerdown", off, { once: true });
       range.addEventListener("input", off, { once: true });
-      document.documentElement.classList.contains("intro") ? document.addEventListener("intro:fin", run, { once: true }) : run();
+      if (!hero) {                                // la sección espera a que se vea casi completa
+        const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); if (!touched) run(); } }, { threshold: 0.7 });
+        io.observe(box);
+      } else document.documentElement.classList.contains("intro") ? document.addEventListener("intro:fin", run, { once: true }) : run();
     } else set(HOME);
 
     // arrastrar mueve la línea; un toque la lleva hasta ese punto. Deslizar hacia abajo sigue moviendo la página
@@ -493,7 +495,7 @@
     range.addEventListener("input", () => { stop(); set(+range.value); });
 
     // mientras el botón de la portada está a la vista, el botón flotante de WhatsApp no estorba
-    const txt = $(".hero__in");
+    const txt = hero && $(".hero__in");
     if (txt && "IntersectionObserver" in window) {
       document.body.classList.add("en-portada");
       new IntersectionObserver(([en]) => document.body.classList.toggle("en-portada", en.isIntersecting), { rootMargin: "-60px 0px 0px" }).observe(txt);
@@ -642,7 +644,7 @@
   bindNav();
   bindReveal();
   rotator();
-  beforeAfter();
+  $$("[data-ba]").forEach(beforeAfter);
   heroVideos();
   progress();
   serviceSpy();
