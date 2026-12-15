@@ -14,6 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero-antes.webp" media="(max-width: 639.98px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-despues.webp" media="(max-width: 639.98px)">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="inicio">
@@ -24,12 +26,23 @@
 <noscript><p class="noscript">Esta página necesita JavaScript para mostrar el catálogo y los botones de WhatsApp. Actívalo en tu navegador o escríbenos al 315&nbsp;066&nbsp;8425.</p></noscript>
 <!-- ============ INICIO: videos del taller ============ -->
 <section class="hero" id="inicio">
+  <!-- Celular: antes y después de una camioneta del taller; la línea se arrastra con el dedo -->
+  <div class="ba" id="antesDespues">
+    <picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="ba__img" src="assets/img/hero-antes.webp" alt="Antes: camioneta desarmada en el taller, sin trompa y con el motor a la vista" width="720" height="900" draggable="false"></picture>
+    <picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="ba__img ba__img--d" src="assets/img/hero-despues.webp" alt="Después: camioneta terminada, armada y pintada, con placa de CEAUTOS" width="720" height="900" draggable="false"></picture>
+    <span class="ba__tag ba__tag--a" aria-hidden="true">Antes</span>
+    <span class="ba__tag ba__tag--d" aria-hidden="true">Después</span>
+    <span class="ba__line" aria-hidden="true"></span>
+    <input class="ba__range" type="range" min="0" max="100" value="33" aria-label="Comparar antes y después">
+    <span class="ba__grip" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5"/></svg></span>
+  </div>
   <div class="wrap hero__in">
     <p class="eyebrow"><span data-icon="pin"></span> Villavicencio · Barrio El Emporio</p>
     <h1>Deja tu carro <span class="hl">como nuevo</span></h1>
     <p class="hero__sub">Centro de reparación de carrocería y pintura automotriz.
       <span class="rot" aria-hidden="true"><span class="rot__w" id="rot">Pintura</span></span>
     </p>
+    <p class="hero__lead">Pintura y latonería en Villavicencio. Mándanos fotos y te cotizamos.</p>
     <div class="hero__cta">
       <a class="btn btn--wa btn--lg" data-wa="Hola CEAUTOS, quiero cotizar un trabajo para mi carro." target="_blank" rel="noopener">
         <span data-icon="whatsapp"></span>Cotiza por WhatsApp

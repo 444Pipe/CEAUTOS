@@ -28,6 +28,7 @@
       evs.forEach(function (n) { removeEventListener(n, salir); });
       el.classList.add("out");
       root.classList.remove("intro");
+      document.dispatchEvent(new Event("intro:fin"));   // la portada arranca su animación
       actual = null;
       setTimeout(function () { el.remove(); }, 900);
     }
