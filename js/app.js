@@ -436,120 +436,41 @@
     }, 2200);
   }
 
-  /* ---------- Portada en celular: la camioneta que se pinta ---------- */
-  function pinta() {
-    const el = $("#pinta");
+  /* ---------- Portada en celular: el carro atraviesa la pintura ---------- */
+  function accion() {
+    const el = $("#accion"), wsp = $("#portadaWa");
     if (!el) return;
-    const car = $(".pinta__car", el), base = $(".pinta__a", el), capa = $(".pinta__b", el), txt = $(".pinta__t", el), wsp = $("#pintaWa");
-    const btns = $$("[data-pinta]", el), calm = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 639.98px)");
-    const src = (c) => `assets/img/pinta-${c}.webp`;
-    let color = "naranja", turno = 0, raf = 0;
-    const listo = (c) => { const i = new Image(); i.src = src(c); return i.decode().catch(() => {}); };
-    async function pintar(c, ms) {
-      const t = ++turno;
-      await listo(c);
-      if (t !== turno) return;                    // ya se pidió otro color
-      cancelAnimationFrame(raf);
-      if (el.classList.contains("pintando")) { base.src = capa.src; el.classList.remove("pintando"); }
-      const fin = () => { base.src = src(c); el.classList.remove("pintando"); color = c; };
-      el.dataset.color = c;
-      if (calm.matches) { fin(); return; }
-      capa.src = src(c);
-      car.style.setProperty("--p", "-12%");
-      car.style.setProperty("--tinta", c === "blanco" ? "#fff" : getComputedStyle(btns.find((b) => b.dataset.pinta === c)).getPropertyValue("--c"));
-      el.classList.add("pintando");
-      const t0 = performance.now();
-      const paso = (n) => {
-        const k = Math.max(0, Math.min(1, (n - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        car.style.setProperty("--p", -12 + 124 * e + "%");
-        if (k < 1) raf = requestAnimationFrame(paso); else fin();
-      };
-      raf = requestAnimationFrame(paso);
-    }
-    let elegido = false;
-    btns.forEach((b) => b.addEventListener("click", () => {
-      const c = b.dataset.pinta, n = b.getAttribute("aria-label");
-      elegido = true;
-      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      txt.textContent = `${n}. ¿Así quieres el tuyo?`;
-      if (wsp) { wsp.dataset.wa = `Hola CEAUTOS, quiero cotizar la pintura de mi carro en color ${n.toLowerCase()}.`; wsp.href = wa(wsp.dataset.wa); }
-      if (el.dataset.color !== c) pintar(c, 700);
-    }));
-    if (phone.matches) {
-      const resto = () => btns.forEach((b) => listo(b.dataset.pinta));   // los demás colores se bajan después
-      if (calm.matches) resto();
-      else {
-        el.dataset.color = "gris"; base.src = src("gris"); el.classList.add("espera");
-        const entrar = () => {
-          el.classList.remove("espera");
-          setTimeout(() => { if (!elegido) pintar("naranja", 1100); resto(); }, 800);
-        };
-        const ya = () => listo("gris").then(() => requestAnimationFrame(() => requestAnimationFrame(entrar)));
-        document.documentElement.classList.contains("intro") ? document.addEventListener("intro:fin", ya, { once: true }) : ya();
-      }
-    }
     // mientras el botón de la portada está a la vista, el botón flotante de WhatsApp no estorba
     if (wsp && "IntersectionObserver" in window) {
       document.body.classList.add("en-portada");
       new IntersectionObserver(([en]) => document.body.classList.toggle("en-portada", en.isIntersecting), { rootMargin: "-60px 0px 0px" }).observe(wsp);
     }
-  }
-
-  /* ---------- Antes y después: sección del choque ---------- */
-  function beforeAfter(box) {
-    const range = $(".ba__range", box);
-    const HOME = 50;                              // donde descansa la línea
-    let p = HOME, raf = 0;
-    const set = (v) => {                          // v: en qué % del ancho va la línea
-      p = Math.max(0, Math.min(100, v));
-      box.style.setProperty("--p", p + "%");
-      box.style.setProperty("--ta", Math.max(0, Math.min(1, (p - 22) / 10)));
-      box.style.setProperty("--td", Math.max(0, Math.min(1, (72 - p) / 10)));
-      range.value = Math.round(p);
-      range.setAttribute("aria-valuetext", `${Math.round(100 - p)} % del después a la vista`);
+    const conn = navigator.connection || {};
+    if (!matchMedia("(max-width: 639.98px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches || conn.saveData) return;   // queda la foto
+    const v = $("video", el), btn = $(".accion__p", el);
+    const VUELTA = 5.05;                           // segundo desde el que se repite la parte en cámara lenta
+    let pausa = false, visto = true, vivo = false;
+    v.preload = "auto"; v.src = v.dataset.src; v.load();
+    const seguir = () => { if (!vivo) return; if (pausa || !visto || document.hidden) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+    const foto = () => { el.classList.remove("espera"); };
+    const arrancar = () => {
+      el.classList.add("espera");
+      const plazo = setTimeout(() => { foto(); v.removeEventListener("canplay", ya); }, 1500);      // red lenta: se queda la foto
+      function ya() {
+        clearTimeout(plazo);
+        v.play().then(() => { vivo = true; el.classList.add("vivo"); btn.hidden = false; setTimeout(foto, 300); seguir(); }, foto);
+      }
+      v.readyState >= 3 ? ya() : v.addEventListener("canplay", ya, { once: true });
     };
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    function to(v, ms, next) {
-      stop();
-      if (calm.matches) { set(v); return; }
-      const a = p, t0 = performance.now();
-      const step = (t) => {
-        const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        set(a + (v - a) * e);
-        if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; if (next) next(); }
-      };
-      raf = requestAnimationFrame(step);
-    }
-    // entrada: se ve dañado, la línea lo barre hasta dejarlo terminado y vuelve a su sitio
-    if (!calm.matches && "IntersectionObserver" in window) {
-      set(112);
-      let touched = false, wait = 0;
-      const run = () => { wait = setTimeout(() => { if (!touched) to(0, 1300, () => { wait = setTimeout(() => { if (!touched) to(HOME, 750); }, 650); }); }, 450); };
-      const off = () => { touched = true; clearTimeout(wait); };
-      box.addEventListener("pointerdown", off, { once: true });
-      range.addEventListener("input", off, { once: true });
-      // espera a que la sección se vea casi completa
-      const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); if (!touched) run(); } }, { threshold: 0.7 });
-      io.observe(box);
-    } else set(HOME);
-
-    // arrastrar mueve la línea; un toque la lleva hasta ese punto. Deslizar hacia abajo sigue moviendo la página
-    let id = null, x0 = 0, y0 = 0, moved = false;
-    const at = (e) => { const r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-    box.addEventListener("pointerdown", (e) => {
-      if (id !== null || e.button) return;
-      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; moved = false; stop();
-      try { box.setPointerCapture(id); } catch {}
+    v.addEventListener("ended", () => { v.currentTime = VUELTA; seguir(); });
+    btn.addEventListener("click", () => {
+      pausa = !pausa; seguir();
+      btn.innerHTML = icon(pausa ? "play" : "pause");
+      btn.setAttribute("aria-label", pausa ? "Reproducir el video de la portada" : "Pausar el video de la portada");
     });
-    box.addEventListener("pointermove", (e) => {
-      if (e.pointerId !== id) return;
-      if (!moved && Math.abs(e.clientX - x0) < 4) return;
-      moved = true; set(at(e));
-    });
-    box.addEventListener("pointerup", (e) => { if (e.pointerId !== id) return; id = null; if (!moved && Math.abs(e.clientY - y0) < 10) to(at(e), 420); else if (p > 100) to(HOME, 420); });
-    box.addEventListener("pointercancel", (e) => { if (e.pointerId !== id) return; id = null; if (p > 100) to(HOME, 420); });
-    range.addEventListener("input", () => { stop(); set(+range.value); });
+    document.addEventListener("visibilitychange", seguir);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { visto = en.isIntersecting; seguir(); }, { threshold: 0.1 }).observe($(".accion__m", el));
+    if (document.documentElement.classList.contains("intro")) { el.classList.add("espera"); document.addEventListener("intro:fin", arrancar, { once: true }); } else arrancar();
   }
 
   /* ---------- Videos del hero ---------- */
@@ -694,8 +615,7 @@
   bindNav();
   bindReveal();
   rotator();
-  pinta();
-  $$("[data-ba]").forEach(beforeAfter);
+  accion();
   heroVideos();
   progress();
   serviceSpy();

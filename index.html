@@ -14,8 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/pinta-gris.webp" media="(max-width: 639.98px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/pinta-naranja.webp" media="(max-width: 639.98px)">
+  <link rel="preload" as="image" href="assets/img/portada-movil.webp" media="(max-width: 639.98px)" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="inicio">
@@ -26,22 +25,13 @@
 <noscript><p class="noscript">Esta página necesita JavaScript para mostrar el catálogo y los botones de WhatsApp. Actívalo en tu navegador o escríbenos al 315&nbsp;066&nbsp;8425.</p></noscript>
 <!-- ============ INICIO: videos del taller ============ -->
 <section class="hero" id="inicio">
-  <!-- Celular: la camioneta entra en gris, recibe la pintura y cada quien le cambia el color (js/app.js, pinta) -->
-  <div class="pinta" id="pinta" data-color="naranja">
-    <span class="pinta__bg" aria-hidden="true"></span>
-    <div class="pinta__car">
-      <picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="pinta__a" src="assets/img/pinta-naranja.webp" alt="Camioneta recién pintada con placa de CEAUTOS" width="1080" height="793" draggable="false"></picture>
-      <img class="pinta__b" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1080" height="793" draggable="false">
-      <span class="pinta__line" aria-hidden="true"></span>
+  <!-- Celular: el carro atraviesa una ola de pintura (js/app.js, accion). Si el video no puede verse, queda la foto -->
+  <div class="accion" id="accion">
+    <div class="accion__m">
+      <picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/img/portada-movil.webp" alt="Carro gris que atraviesa una ola de pintura naranja y sale brillante, con placa de CEAUTOS" width="1080" height="1910"></picture>
+      <video muted playsinline preload="none" width="720" height="1280" data-src="assets/video/portada-movil.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
     </div>
-    <div class="pinta__cs" role="group" aria-label="Elige el color de la camioneta">
-      <button type="button" class="pinta__c" data-pinta="naranja" aria-label="Naranja" aria-pressed="true" style="--c:#f08a1c"></button>
-      <button type="button" class="pinta__c" data-pinta="rojo" aria-label="Rojo" aria-pressed="false" style="--c:#c81820"></button>
-      <button type="button" class="pinta__c" data-pinta="azul" aria-label="Azul" aria-pressed="false" style="--c:#1b55c4"></button>
-      <button type="button" class="pinta__c" data-pinta="negro" aria-label="Negro" aria-pressed="false" style="--c:#1b1c1f"></button>
-      <button type="button" class="pinta__c" data-pinta="blanco" aria-label="Blanco" aria-pressed="false" style="--c:#ffffff"></button>
-    </div>
-    <p class="pinta__t" aria-live="polite">Toca un color y píntala</p>
+    <button class="accion__p" type="button" aria-label="Pausar el video de la portada" hidden><span data-icon="pause"></span></button>
   </div>
   <div class="wrap hero__in">
     <p class="eyebrow"><span data-icon="pin"></span> Villavicencio · Barrio El Emporio</p>
@@ -51,7 +41,7 @@
     </p>
     <p class="hero__lead">Pintura y latonería en Villavicencio</p>
     <div class="hero__cta">
-      <a class="btn btn--wa btn--lg" id="pintaWa" data-wa="Hola CEAUTOS, quiero cotizar un trabajo para mi carro." target="_blank" rel="noopener">
+      <a class="btn btn--wa btn--lg" id="portadaWa" data-wa="Hola CEAUTOS, quiero cotizar un trabajo para mi carro." target="_blank" rel="noopener">
         <span data-icon="whatsapp"></span>Cotiza por WhatsApp
       </a>
       <a class="btn btn--light btn--lg" href="servicios.html">Ver servicios <span data-icon="arrow"></span></a>
@@ -78,29 +68,6 @@
     <button class="hero__pause" type="button" id="heroPause" aria-pressed="false" aria-label="Pausar videos"><span data-icon="pause"></span></button>
   </div>
   <div class="stripes" aria-hidden="true"></div>
-</section>
-
-<!-- ============ ANTES Y DESPUÉS: carro estrellado y reparado (imágenes ilustrativas) ============ -->
-<section class="sec" id="antes-y-despues">
-  <div class="wrap choque">
-    <div class="choque__txt">
-      <h2>Llega estrellado, sale como nuevo</h2>
-      <p>Desliza la barra y mira la diferencia. Enderezamos la lata, cambiamos lo que no tiene arreglo y pintamos igualando el color.</p>
-    </div>
-    <figure class="choque__fig">
-      <div class="ba" data-ba>
-        <img class="ba__img" src="assets/img/choque-antes.webp" alt="Antes: carro rojo estrellado, con el capó doblado, el bómper roto y el panorámico quebrado" loading="lazy" width="1168" height="880" draggable="false">
-        <img class="ba__img ba__img--d" src="assets/img/choque-despues.webp" alt="Después: el mismo carro rojo reparado y recién pintado" loading="lazy" width="1168" height="880" draggable="false">
-        <span class="ba__tag ba__tag--a" aria-hidden="true">Antes</span>
-        <span class="ba__tag ba__tag--d" aria-hidden="true">Después</span>
-        <span class="ba__line" aria-hidden="true"></span>
-        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar el carro estrellado y el carro reparado">
-        <span class="ba__grip" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5"/></svg></span>
-      </div>
-      <figcaption>Imágenes ilustrativas</figcaption>
-    </figure>
-    <a class="btn btn--wa btn--lg choque__cta" data-wa="Hola CEAUTOS, mi carro tuvo un choque y quiero cotizar la reparación. Les envío fotos." target="_blank" rel="noopener"><span data-icon="whatsapp"></span>Envía fotos del choque</a>
-  </div>
 </section>
 
 <!-- ============ SERVICIOS (resumen) ============ -->
