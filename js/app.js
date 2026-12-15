@@ -436,11 +436,69 @@
     }, 2200);
   }
 
-  /* ---------- Antes y después: portada en celular y sección del choque ---------- */
+  /* ---------- Portada en celular: la camioneta que se pinta ---------- */
+  function pinta() {
+    const el = $("#pinta");
+    if (!el) return;
+    const car = $(".pinta__car", el), base = $(".pinta__a", el), capa = $(".pinta__b", el), txt = $(".pinta__t", el), wsp = $("#pintaWa");
+    const btns = $$("[data-pinta]", el), calm = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 639.98px)");
+    const src = (c) => `assets/img/pinta-${c}.webp`;
+    let color = "naranja", turno = 0, raf = 0;
+    const listo = (c) => { const i = new Image(); i.src = src(c); return i.decode().catch(() => {}); };
+    async function pintar(c, ms) {
+      const t = ++turno;
+      await listo(c);
+      if (t !== turno) return;                    // ya se pidió otro color
+      cancelAnimationFrame(raf);
+      if (el.classList.contains("pintando")) { base.src = capa.src; el.classList.remove("pintando"); }
+      const fin = () => { base.src = src(c); el.classList.remove("pintando"); color = c; };
+      el.dataset.color = c;
+      if (calm.matches) { fin(); return; }
+      capa.src = src(c);
+      car.style.setProperty("--p", "-12%");
+      car.style.setProperty("--tinta", c === "blanco" ? "#fff" : getComputedStyle(btns.find((b) => b.dataset.pinta === c)).getPropertyValue("--c"));
+      el.classList.add("pintando");
+      const t0 = performance.now();
+      const paso = (n) => {
+        const k = Math.max(0, Math.min(1, (n - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        car.style.setProperty("--p", -12 + 124 * e + "%");
+        if (k < 1) raf = requestAnimationFrame(paso); else fin();
+      };
+      raf = requestAnimationFrame(paso);
+    }
+    let elegido = false;
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const c = b.dataset.pinta, n = b.getAttribute("aria-label");
+      elegido = true;
+      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      txt.textContent = `${n}. ¿Así quieres el tuyo?`;
+      if (wsp) { wsp.dataset.wa = `Hola CEAUTOS, quiero cotizar la pintura de mi carro en color ${n.toLowerCase()}.`; wsp.href = wa(wsp.dataset.wa); }
+      if (el.dataset.color !== c) pintar(c, 700);
+    }));
+    if (phone.matches) {
+      const resto = () => btns.forEach((b) => listo(b.dataset.pinta));   // los demás colores se bajan después
+      if (calm.matches) resto();
+      else {
+        el.dataset.color = "gris"; base.src = src("gris"); el.classList.add("espera");
+        const entrar = () => {
+          el.classList.remove("espera");
+          setTimeout(() => { if (!elegido) pintar("naranja", 1100); resto(); }, 800);
+        };
+        const ya = () => listo("gris").then(() => requestAnimationFrame(() => requestAnimationFrame(entrar)));
+        document.documentElement.classList.contains("intro") ? document.addEventListener("intro:fin", ya, { once: true }) : ya();
+      }
+    }
+    // mientras el botón de la portada está a la vista, el botón flotante de WhatsApp no estorba
+    if (wsp && "IntersectionObserver" in window) {
+      document.body.classList.add("en-portada");
+      new IntersectionObserver(([en]) => document.body.classList.toggle("en-portada", en.isIntersecting), { rootMargin: "-60px 0px 0px" }).observe(wsp);
+    }
+  }
+
+  /* ---------- Antes y después: sección del choque ---------- */
   function beforeAfter(box) {
-    const hero = box.classList.contains("ba--hero");
     const range = $(".ba__range", box);
-    const HOME = hero ? 33 : 50;                  // donde descansa la línea; en la portada deja ver completa la placa
+    const HOME = 50;                              // donde descansa la línea
     let p = HOME, raf = 0;
     const set = (v) => {                          // v: en qué % del ancho va la línea
       p = Math.max(0, Math.min(100, v));
@@ -464,17 +522,16 @@
       raf = requestAnimationFrame(step);
     }
     // entrada: se ve dañado, la línea lo barre hasta dejarlo terminado y vuelve a su sitio
-    if (!calm.matches && "IntersectionObserver" in window && (!hero || matchMedia("(max-width: 639.98px)").matches)) {
+    if (!calm.matches && "IntersectionObserver" in window) {
       set(112);
       let touched = false, wait = 0;
       const run = () => { wait = setTimeout(() => { if (!touched) to(0, 1300, () => { wait = setTimeout(() => { if (!touched) to(HOME, 750); }, 650); }); }, 450); };
       const off = () => { touched = true; clearTimeout(wait); };
       box.addEventListener("pointerdown", off, { once: true });
       range.addEventListener("input", off, { once: true });
-      if (!hero) {                                // la sección espera a que se vea casi completa
-        const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); if (!touched) run(); } }, { threshold: 0.7 });
-        io.observe(box);
-      } else document.documentElement.classList.contains("intro") ? document.addEventListener("intro:fin", run, { once: true }) : run();
+      // espera a que la sección se vea casi completa
+      const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); if (!touched) run(); } }, { threshold: 0.7 });
+      io.observe(box);
     } else set(HOME);
 
     // arrastrar mueve la línea; un toque la lleva hasta ese punto. Deslizar hacia abajo sigue moviendo la página
@@ -493,13 +550,6 @@
     box.addEventListener("pointerup", (e) => { if (e.pointerId !== id) return; id = null; if (!moved && Math.abs(e.clientY - y0) < 10) to(at(e), 420); else if (p > 100) to(HOME, 420); });
     box.addEventListener("pointercancel", (e) => { if (e.pointerId !== id) return; id = null; if (p > 100) to(HOME, 420); });
     range.addEventListener("input", () => { stop(); set(+range.value); });
-
-    // mientras el botón de la portada está a la vista, el botón flotante de WhatsApp no estorba
-    const txt = hero && $(".hero__in");
-    if (txt && "IntersectionObserver" in window) {
-      document.body.classList.add("en-portada");
-      new IntersectionObserver(([en]) => document.body.classList.toggle("en-portada", en.isIntersecting), { rootMargin: "-60px 0px 0px" }).observe(txt);
-    }
   }
 
   /* ---------- Videos del hero ---------- */
@@ -644,6 +694,7 @@
   bindNav();
   bindReveal();
   rotator();
+  pinta();
   $$("[data-ba]").forEach(beforeAfter);
   heroVideos();
   progress();

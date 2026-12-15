@@ -538,11 +538,11 @@ main:focus { outline: 0; }
 }
 
 /* ============================================================
-   Inicio en celular: antes y después + bloque naranja + videos en carrusel + listas deslizables
+   Inicio en celular: la camioneta que se pinta + videos en carrusel + listas deslizables
    ============================================================ */
 .hero__card, .hero__ctrl { display: contents; }
 .hero__card figcaption { display: none; }
-.ba--hero, .hero__lead { display: none; }
+.pinta, .hero__lead { display: none; }
 
 /* antes y después: --p es la posición de la línea, --s su inclinación */
 .ba { --p: 50%; --s: 26px; position: relative; overflow: hidden; background: var(--bg2); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -576,24 +576,47 @@ main:focus { outline: 0; }
 }
 
 @media (max-width: 639.98px) {
-  .hero { display: block; min-height: 0; background: #fff; color: var(--text); padding-top: calc(var(--top) + env(safe-area-inset-top, 0px)); }
+  .hero { min-height: 0; background: #fff; color: var(--text); padding-top: calc(var(--top) + env(safe-area-inset-top, 0px)); }
   .hero::before, .hero::after { display: none; }
   .hero :focus-visible { outline-color: var(--black); }
 
-  .ba--hero { --p: 33%; display: block; height: clamp(270px, calc(100svh - var(--top) - var(--tabbar) - var(--safe) - env(safe-area-inset-top, 0px) - 298px), 500px); }
-  .hero__in { width: 100%; max-width: none; margin: 0; padding: 1.15rem 1rem 1.2rem; background: var(--orange); color: var(--black); }
-  .hero .eyebrow, .hero__in .hero__sub { display: none; }
+  /* portada: titular, camioneta que se pinta, colores y botón; todo cabe en la primera pantalla */
+  .hero { --tit: 12.4vw; --lineas: 3; --lead: 30px; --aire: 1.3rem; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .hero__in { display: contents; }
+  .hero .eyebrow, .hero .hero__sub, .hero__cta .btn--light { display: none; }
   .en-portada .fab { visibility: hidden; } /* la portada ya trae su botón de WhatsApp */
-  .hero__lead { display: block; margin-top: .6rem; font-size: 1rem; font-weight: 500; line-height: 1.4; }
-  .hero__in > * { animation: heroIn .5s ease both; }
-  .hero__in > :nth-child(2) { animation-delay: .06s; }
-  .hero__in > :nth-child(3) { animation-delay: .12s; }
-  .hero__in > :nth-child(4) { animation-delay: .18s; }
-  .hero h1 { font-size: clamp(1.7rem, 10.4vw, 4rem); line-height: 1.02; letter-spacing: -.045em; text-transform: none; }
-  .hero h1 .hl { color: inherit; }
-  .hero__cta { grid-template-columns: 1fr; gap: .55rem; margin-top: .9rem; }
-  .hero__cta .btn--wa { background: var(--black); }
-  .hero__cta .btn--light { min-height: 46px; background: transparent; border-color: var(--black); }
+  .hero h1 { order: 1; position: relative; z-index: 1; padding: var(--aire) 1rem 0; font-size: var(--tit); line-height: .98; text-wrap: wrap; letter-spacing: -.05em; text-transform: none; }
+  .hero h1 .hl { display: block; color: inherit; }
+  .hero__lead { order: 1; display: block; position: relative; z-index: 1; height: var(--lead); padding: 6px 1rem 0; font-size: 1rem; font-weight: 600; line-height: 24px; white-space: nowrap; }
+  .pinta { order: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: clamp(270px, calc(100svh - var(--top) - var(--tabbar) - var(--safe) - env(safe-area-inset-top, 0px) - var(--lineas) * .98 * var(--tit) - var(--aire) - var(--lead) - 84px), 540px); }
+  .hero__cta { order: 3; position: relative; z-index: 1; display: block; margin: 0; padding: .9rem 1rem 1rem; }
+  .hero__cta .btn--wa { display: flex; background: var(--black); }
+  .hero__vids { order: 4; } .hero__ctrl { order: 5; } .hero .stripes { order: 6; }
+
+  .pinta__bg { position: absolute; inset: 0 0 auto; height: calc(100svh - var(--tabbar) - var(--safe)); background: var(--fondo, #ffd08f); transition: background-color .7s ease; }
+  .pinta[data-color="gris"] { --fondo: #e4e2dd; }
+  .pinta[data-color="rojo"] { --fondo: #ffc2ba; }
+  .pinta[data-color="azul"] { --fondo: #b5d2ff; }
+  .pinta[data-color="negro"] { --fondo: #f5a742; }
+  .pinta[data-color="blanco"] { --fondo: #f08a1c; }
+  .pinta__car { --p: 0%; position: relative; flex: none; width: min(108vw, 50svh); margin: auto 0; aspect-ratio: 1080 / 793; touch-action: manipulation; }
+  .pinta__car::before { content: ""; position: absolute; left: 3%; right: 5%; bottom: -1%; height: 13%; border-radius: 50%; background: rgba(0, 0, 0, .34); filter: blur(9px); }
+  .pinta__car img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pinta__b { clip-path: polygon(-20% 0, calc(var(--p) + 8%) 0, calc(var(--p) - 8%) 100%, -20% 100%); }
+  .pinta__line { position: absolute; inset: -3% 0; opacity: 0; background: var(--tinta, var(--orange)); clip-path: polygon(calc(var(--p) + 7%) 0, calc(var(--p) + 9.5%) 0, calc(var(--p) - 6.5%) 100%, calc(var(--p) - 9%) 100%); }
+  .pintando .pinta__line { opacity: 1; }
+  .pinta__cs { position: relative; display: flex; gap: .55rem; margin-top: .4rem; }
+  .pinta__c { width: 48px; height: 48px; padding: 5px; border-radius: 50%; border: 3px solid transparent; background: var(--c); background-clip: content-box; position: relative; }
+  .pinta__c::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 2px solid #fff; }
+  .pinta__c[aria-pressed="true"] { border-color: var(--black); }
+  .pinta__t { position: relative; margin-top: .25rem; font-size: .95rem; font-weight: 600; }
+  @media (max-height: 735.98px) { /* pantallas bajitas: titular en dos líneas para que quepa todo */
+    .hero { --tit: 10.2vw; --lineas: 2; --aire: .9rem; }
+  }
+  @media (max-height: 600px) { .hero { --lead: 0px; } .hero__lead { display: none; } .pinta__car { width: 45svh; } }
+  /* entrada: cuando se va el logo, la camioneta llega desde la derecha */
+  .pinta__car { transition: transform .75s cubic-bezier(.16, .84, .3, 1); }
+  .pinta.espera .pinta__car { transform: translateX(112%); transition: none; }
 
   /* carrusel de videos */
   .hero__vids { position: static; display: flex; gap: .65rem; overflow-x: auto; padding: 1rem 1rem 0; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; overscroll-behavior-x: contain; scrollbar-width: none; }
@@ -646,8 +669,6 @@ main:focus { outline: 0; }
 .splash.go .splash__t img { animation: spUp calc(.5s * var(--ritmo)) cubic-bezier(.2, .8, .2, 1) calc(1.05s * var(--ritmo)) forwards; }
 .splash.out .splash__w { transform: translateY(-101%); transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
 .splash.out .splash__o { transform: translateY(-101%); transition: transform .6s cubic-bezier(.7, 0, .2, 1) .12s; }
-/* la portada espera a que termine la animación para entrar */
-.intro .hero__in > * { animation-play-state: paused; }
 @keyframes spLogo { from { transform: scale(1.12); } to { transform: none; } }
 @keyframes spPaint { to { clip-path: polygon(0 0, 115% 0, 100% 100%, 0 100%); } }
 @keyframes spUp { to { transform: none; } }
