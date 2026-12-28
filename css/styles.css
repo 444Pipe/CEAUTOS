@@ -701,3 +701,11 @@ main:focus { outline: 0; }
 @media (min-width: 960px) { .taller__in { grid-template-columns: 1fr 1.25fr; gap: 4rem; align-items: center; } }
 .cta h2 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .reveal .hl { clip-path: none; } .meg__fila button { transform: translateY(6%); } .eq__carro { transform: none; } }
+
+/* ---------- Páginas de cada servicio ---------- */
+.pagehead .pagehead__cta { margin-top: 1.2rem; }
+.duo--top { align-items: start; }
+.duo--top .checks { margin-top: .9rem; }
+.whyc--faq h3 { margin-top: 0; }
+.visit a[href^="tel:"] { text-decoration: underline; white-space: nowrap; }
+.foot__nav--svc { font-weight: 500; font-size: .85rem; color: #bdb8b0; max-width: 46rem; }

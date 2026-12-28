@@ -4,10 +4,13 @@
    Este es el ÚNICO archivo que hay que editar para cambiar
    teléfono, servicios, productos del catálogo y marcas.
    Guarda el archivo y recarga la página para ver los cambios.
+   Para que Google también los lea, corre después:
+   node tools/generar.mjs
    ============================================================ */
 
 const NEGOCIO = {
   nombre: "CEAUTOS",
+  dominio: "",                        // ej: "https://www.ceautos.com" (sin barra al final)
   lema: "Auto Total Shop",
   whatsapp: "573150668425",          // con indicativo de país, sin + ni espacios
   telefonoVisible: "315 066 8425",
@@ -27,11 +30,13 @@ const NEGOCIO = {
 /* ------------------------------------------------------------
    SERVICIOS
    destacado: true  -> tarjeta grande (especialidades)
+   pagina: página propia del servicio (sus textos están en tools/paginas.mjs)
    foto: ruta opcional, ej. "assets/img/servicio-pintura.jpg"
    ------------------------------------------------------------ */
 const SERVICIOS = [
   {
     id: "pintura",
+    pagina: "pintura-automotriz-villavicencio.html",
     icono: "paint",
     nombre: "Pintura automotriz",
     etiqueta: "Especialidad",
@@ -50,6 +55,7 @@ const SERVICIOS = [
   },
   {
     id: "latoneria",
+    pagina: "latoneria-villavicencio.html",
     icono: "wrench",
     nombre: "Latonería general",
     etiqueta: "Especialidad",
@@ -68,6 +74,7 @@ const SERVICIOS = [
   },
   {
     id: "retoques",
+    pagina: "retoques-pintura-carro-villavicencio.html",
     icono: "zap",
     nombre: "Retoques Express",
     etiqueta: "Rápido",
@@ -84,6 +91,7 @@ const SERVICIOS = [
   },
   {
     id: "pdr",
+    pagina: "sacagolpes-pdr-villavicencio.html",
     icono: "target",
     nombre: "PDR · Golpes sin pintar",
     etiqueta: "Sin pintura",
@@ -100,6 +108,7 @@ const SERVICIOS = [
   },
   {
     id: "ppf",
+    pagina: "ppf-villavicencio.html",
     icono: "shield",
     nombre: "PPF · Película protectora",
     etiqueta: "Protección",
@@ -116,6 +125,7 @@ const SERVICIOS = [
   },
   {
     id: "polarizado",
+    pagina: "polarizado-villavicencio.html",
     icono: "window",
     nombre: "Polarizado",
     etiqueta: "Confort",
@@ -132,6 +142,7 @@ const SERVICIOS = [
   },
   {
     id: "rines",
+    pagina: "diamantado-rines-villavicencio.html",
     icono: "wheel",
     nombre: "Diamantado de rines",
     etiqueta: "Estética",
@@ -148,6 +159,7 @@ const SERVICIOS = [
   },
   {
     id: "detallado",
+    pagina: "polichado-detallado-villavicencio.html",
     icono: "sparkles",
     nombre: "Detallado de pintura",
     etiqueta: "Brillo",
@@ -164,6 +176,7 @@ const SERVICIOS = [
   },
   {
     id: "lujos",
+    pagina: "accesorios-4x4-villavicencio.html",
     icono: "gem",
     nombre: "Lujos y accesorios 4x4",
     etiqueta: "Personaliza",

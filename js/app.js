@@ -93,6 +93,7 @@
   <div class="wrap foot__in">
     <img src="assets/img/logo-ceautos.png" alt="CEAUTOS Auto Total Shop" width="900" height="147" loading="lazy">
     <nav class="foot__nav" aria-label="Pie">${LINKS.map((l) => `<a href="${l.href}">${l.largo || l.txt}</a>`).join("")}</nav>
+    <nav class="foot__nav foot__nav--svc" aria-label="Servicios">${SERVICIOS.map((s) => `<a href="${s.pagina}">${esc(s.nombre.split(" · ")[0])}</a>`).join("")}<a href="meguiars-villavicencio.html">Meguiar's</a></nav>
     <p>Pintura, latonería, lujos y accesorios 4x4.<br>Distribuidores oficiales de Meguiar's.<br><span data-t="direccionCompleta"></span></p>
     <div class="social">
       <a href="${esc(NEGOCIO.redes.instagram)}" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
@@ -171,14 +172,14 @@
   /* ---------- Servicios ---------- */
   function renderServices() {
     const card = (s, big) => `
-      <button type="button" class="${big ? "featc" : "svcc"} reveal" data-svc="${s.id}">
+      <a href="${s.pagina}" class="${big ? "featc" : "svcc"} reveal" data-svc="${s.id}">
         ${big && s.foto ? `<img class="featc__img" src="${esc(s.foto)}" alt="" loading="lazy">` : ""}
         <span class="svc__ic">${icon(s.icono)}</span>
         <span class="tagl">${esc(s.etiqueta)}</span>
         <b>${esc(s.nombre)}</b>
         <span class="svc__p">${esc(s.resumen)}</span>
         <span class="more">Ver detalle ${icon("arrow")}</span>
-      </button>`;
+      </a>`;
     const feat = $("#serviciosDestacados"), list = $("#serviciosLista"), full = $("#serviciosCompletos"), tick = $("#ticker");
     if (feat) feat.innerHTML = SERVICIOS.filter((s) => s.destacado).map((s) => card(s, true)).join("");
     if (list) list.innerHTML = SERVICIOS.filter((s) => !s.destacado).slice(0, +list.dataset.limit || 99).map((s) => card(s, false)).join("");
@@ -195,13 +196,17 @@
         <p class="note"><b>Ideal para:</b> ${esc(s.ideal)}</p>
         <div class="svcfull__cta">
           <a class="btn btn--wa" href="${wa(`Hola CEAUTOS, quiero cotizar: ${s.nombre}. Mi carro es: `)}" target="_blank" rel="noopener">${icon("whatsapp")}Cotizar</a>
+          <a class="btn btn--ghost" href="${s.pagina}">Más información</a>
           ${s.verCatalogo ? `<a class="btn btn--ghost" href="catalogo.html">Ver catálogo ${icon("arrow")}</a>` : ""}
         </div>
       </article>`).join("");
     }
     document.addEventListener("click", (e) => {
       const b = e.target.closest("[data-svc]");
-      if (b) openService(b.dataset.svc);
+      // clic normal: hoja de detalle; abrir en otra pestaña lleva a la página del servicio
+      if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      openService(b.dataset.svc);
     });
   }
   function openService(id) {
@@ -216,6 +221,7 @@
       <p class="note"><b>Ideal para:</b> ${esc(s.ideal)}</p>
       <div class="sheet__cta">
         <a class="btn btn--wa btn--lg btn--block" href="${wa(`Hola CEAUTOS, quiero cotizar: ${s.nombre}. Mi carro es: `)}" target="_blank" rel="noopener">${icon("whatsapp")}Cotizar este servicio</a>
+        <a class="btn btn--ghost btn--block" href="${s.pagina}">Más información</a>
         ${s.verCatalogo ? `<a class="btn btn--ghost btn--block" href="catalogo.html">Ver catálogo</a>` : ""}
       </div>`);
   }
@@ -280,7 +286,7 @@
       <article class="prod">
         <button type="button" class="prod__open" data-prod="${p.id}">
           <span class="prod__img">
-            ${p.foto ? `<img src="${esc(p.foto)}" alt="" width="900" height="900" loading="lazy" decoding="async">` : `<span class="prod__ph">${icon(p.icono)}</span>`}
+            ${p.foto ? `<img src="${esc(p.foto)}" alt="${esc([p.nombre, p.marca].filter(Boolean).join(" "))}" width="900" height="900" loading="lazy" decoding="async">` : `<span class="prod__ph">${icon(p.icono)}</span>`}
             ${p.nuevo ? `<span class="badge">Nuevo</span>` : ""}
           </span>
           <span class="prod__t">
@@ -406,7 +412,7 @@
       }
     }
     document.addEventListener("click", (e) => {
-      if (e.target.closest("a[href]")) $$("dialog[open]").forEach((d) => d.close());
+      if (!e.defaultPrevented && e.target.closest("a[href]")) $$("dialog[open]").forEach((d) => d.close());
     });
   }
   function bindReveal() {
