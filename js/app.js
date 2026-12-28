@@ -149,7 +149,7 @@
     $$("[data-t]").forEach((el) => (el.textContent = T[el.dataset.t] ?? ""));
     $$("[data-wa]").forEach((el) => (el.href = wa(el.dataset.wa)));
     if (!$("#mapa")) return;
-    if (NEGOCIO.horario) $("#horarioFila").hidden = false;
+    $("#horarioFila").hidden = !NEGOCIO.horario;
     const q = encodeURIComponent(NEGOCIO.mapaBusqueda);
     $("#mapa").src = `https://www.google.com/maps?q=${q}&z=16&output=embed`;
     $("#comoLlegar").href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;

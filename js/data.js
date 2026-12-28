@@ -17,7 +17,12 @@ const NEGOCIO = {
   direccion: "Transversal 24A #39C - 46",
   barrio: "Barrio El Emporio",
   ciudad: "Villavicencio, Meta",
-  horario: "",                        // ej: "Lun a Vie 8:00 a.m. – 6:00 p.m. · Sáb 8:00 a.m. – 2:00 p.m."
+  horario: "Lun a Vie 8:30 a.m. – 6:00 p.m. · Sáb 8:30 a.m. – 2:00 p.m.",
+  // el mismo horario para Google (24 horas); si cambias uno, cambia el otro
+  horarioGoogle: [
+    { dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], abre: "08:30", cierra: "18:00" },
+    { dias: ["Saturday"], abre: "08:30", cierra: "14:00" },
+  ],
   perfilGoogle: "https://share.google/6zal4yj1iNcCewIRy",
   mapaBusqueda: "CEAUTOS S.A.S pintura y detallado automotriz, Transversal 24A #39C-46, Villavicencio",
   redes: {

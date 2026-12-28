@@ -31,6 +31,7 @@ const negocio = {
   telephone: `+${N.whatsapp}`,
   address: { "@type": "PostalAddress", streetAddress: `${N.direccion}, ${N.barrio}`, addressLocality: "Villavicencio", addressRegion: "Meta", addressCountry: "CO" },
   areaServed: { "@type": "City", name: "Villavicencio" },
+  openingHoursSpecification: N.horarioGoogle.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.dias, opens: h.abre, closes: h.cierra })),
   hasMap: N.perfilGoogle, sameAs: Object.values(N.redes),
 };
 const migas = (ruta) => ({
@@ -68,7 +69,7 @@ function rellenar(html, id, contenido) {
   return html.replace(re, (_, a, _t, z) => `${a}<!--g-->${contenido}<!--/g-->${z}`);
 }
 // textos del negocio que app.js pone con data-t
-const textos = { direccion: N.direccion, zona: `${N.barrio} · ${N.ciudad}`, telefono: N.telefonoVisible, direccionCompleta: `${N.direccion}, ${N.barrio}, ${N.ciudad}`, nServicios: SERVICIOS.length, nProductos: PRODUCTOS.length };
+const textos = { direccion: N.direccion, zona: `${N.barrio} · ${N.ciudad}`, telefono: N.telefonoVisible, horario: N.horario, direccionCompleta: `${N.direccion}, ${N.barrio}, ${N.ciudad}`, nServicios: SERVICIOS.length, nProductos: PRODUCTOS.length };
 const ponerTextos = (html) => html.replace(/(<(b|small|span) data-t="(\w+)">)[^<]*(<\/\2>)/g, (m, a, _t, k, z) => (k in textos ? a + esc(textos[k]) + z : m));
 
 /* ---------- Páginas que ya existen ---------- */
@@ -122,6 +123,7 @@ const visita = `<section class="sec">
     <div>
       <h2>Estamos en El Emporio</h2>
       <p><span data-t="direccionCompleta"></span> · <a href="tel:+${N.whatsapp}">${esc(N.telefonoVisible)}</a></p>
+      <p><span data-t="horario"></span></p>
     </div>
     <div class="visit__btns">
       <a class="btn btn--dark btn--lg" href="index.html#ubicacion"><span data-icon="pin"></span>Ver ubicación</a>
