@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/portada-movil.webp" media="(max-width: 639.98px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/portada-ancha.webp" media="(min-width: 640px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/portada-hilux-movil.webp" media="(max-width: 639.98px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/portada-hilux-ancha.webp" media="(min-width: 640px)" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="inicio">
@@ -36,8 +36,8 @@
   <!-- El carro atraviesa una ola de pintura (js/app.js, accion). Si el video no puede verse, queda la foto -->
   <div class="accion" id="accion">
     <div class="accion__m">
-      <picture><source media="(min-width: 640px)" srcset="assets/img/portada-ancha.webp" width="1920" height="1086"><img src="assets/img/portada-movil.webp" alt="Carro gris que atraviesa una ola de pintura naranja y sale brillante, con placa de CEAUTOS" width="1080" height="1910"></picture>
-      <video muted playsinline preload="none" data-src="assets/video/portada-movil.mp4" data-ancho="assets/video/portada-ancha.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+      <picture><source media="(min-width: 640px)" srcset="assets/img/portada-hilux-ancha.webp" width="1920" height="1080"><img src="assets/img/portada-hilux-movil.webp" alt="Toyota Hilux GR gris que atraviesa una ola de pintura naranja y sale brillante, con placa de CEAUTOS" width="1080" height="1920"></picture>
+      <video muted playsinline preload="none" data-src="assets/video/portada-hilux-movil.mp4" data-ancho="assets/video/portada-hilux-ancha.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
     </div>
     <button class="accion__p" type="button" aria-label="Pausar el video de la portada" hidden><span data-icon="pause"></span></button>
   </div>

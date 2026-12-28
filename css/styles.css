@@ -709,3 +709,8 @@ main:focus { outline: 0; }
 .whyc--faq h3 { margin-top: 0; }
 .visit a[href^="tel:"] { text-decoration: underline; white-space: nowrap; }
 .foot__nav--svc { font-weight: 500; font-size: .85rem; color: #bdb8b0; max-width: 46rem; }
+
+/* La Hilux de la portada es más larga: en computador se reduce un poco para no tocar el título */
+@media (min-width: 960px) {
+  .accion__m { width: min(90%, (min(100svh, 900px) - var(--top)) * 16 / 9 * .9); }
+}
